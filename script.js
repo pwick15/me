@@ -3,6 +3,7 @@
    2. Timeline visuals: animate in when they scroll into view
    3. Tools: expand an app's details under its row
    4. Ask AI: rotating example questions + chat with the portfolio chatbot
+   5. Tool map: load toolmap.js on first use and open it
 */
 
 const CONFIG = {
@@ -322,3 +323,31 @@ async function streamInto(el, text, scroller) {
     await new Promise((resolve) => setTimeout(resolve, 25));
   }
 }
+
+// ==========================================
+// 5. TOOL MAP
+// ==========================================
+// toolmap.js only loads once someone heads for the button.
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.querySelector(".tm-open");
+  if (!btn) return;
+  let loading;
+  const load = () =>
+    loading ||
+    (loading = new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = "toolmap.js?v=20261208"; // bump when toolmap.js changes, then bump script.js too
+      s.onload = () => resolve(true);
+      s.onerror = () => {
+        loading = null;
+        s.remove();
+        resolve(false);
+      };
+      document.head.append(s);
+    }));
+  btn.addEventListener("pointerenter", load, { once: true });
+  btn.addEventListener("focus", load, { once: true });
+  btn.addEventListener("click", async () => {
+    if (await load()) window.toolMap.open();
+  });
+});

@@ -158,6 +158,52 @@ img {
   color: var(--fg2);
   max-width: 30em;
 }
+/* Phrases that jump to their entry below. --c is that entry's colour:
+   it tints the underline, the hover highlight and the tip. */
+.intro .proof {
+  margin: 0 -2px;
+  padding: 0 2px;
+  border-radius: 3px;
+  position: relative;
+  color: inherit;
+  text-decoration: underline dotted color-mix(in srgb, var(--c) 60%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background 0.15s, text-decoration-color 0.15s;
+}
+.intro .proof:hover,
+.intro .proof:focus-visible {
+  background: color-mix(in srgb, var(--c) 11%, transparent);
+  text-decoration-style: solid;
+  text-decoration-color: var(--c);
+}
+@media (hover: hover) {
+  .intro .proof::after {
+    content: attr(data-tip) " ↓";
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 6px);
+    z-index: 10;
+    width: max-content;
+    max-width: 260px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--c);
+    color: #fff;
+    font: 500 12px/1.4 var(--mono);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .intro .proof:hover::after,
+  .intro .proof:focus-visible::after {
+    opacity: 1;
+    transform: none;
+  }
+}
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -1095,6 +1141,783 @@ footer {
   border-top: 1px solid var(--line);
   font-size: 13px;
   color: var(--mute);
+}
+
+/* =========================================================
+   Tool map (toolmap.js): a dark dialog opened from About.
+   Each row sets --a (its area colour) and --k (0 to 1, how much of the
+   work the tool runs through), which drive its glow.
+   ========================================================= */
+
+/* The way in: a quiet link under "Tools I reach for" */
+.tm-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 5px 14px 5px 5px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 400 13.5px/1.2 var(--sans);
+  color: var(--mute);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+.tm-open::after {
+  content: "→";
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.tm-open:hover,
+.tm-open:focus-visible {
+  color: var(--fg);
+  background: #fff;
+  border-color: var(--line);
+}
+.tm-open:hover::after,
+.tm-open:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+.tm-glyph {
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  gap: 3px;
+  padding: 5px;
+  background: #0c0c0e;
+  border-radius: 7px;
+}
+.tm-glyph i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--g);
+  box-shadow: 0 0 4px var(--g);
+  opacity: 0.35;
+  animation: tm-twinkle 3.2s ease-in-out infinite;
+}
+.tm-glyph i:nth-child(1) { --g: #ffd43b; animation-delay: -0.4s; }
+.tm-glyph i:nth-child(2) { --g: #b197fc; animation-delay: -2.1s; }
+.tm-glyph i:nth-child(3) { --g: #63e6be; animation-delay: -1.3s; }
+.tm-glyph i:nth-child(4) { --g: #ff8a5b; animation-delay: -2.8s; }
+.tm-glyph i:nth-child(5) { --g: #74c0fc; animation-delay: -0.9s; }
+.tm-glyph i:nth-child(6) { --g: #faa2c1; animation-delay: -1.7s; }
+.tm-glyph i:nth-child(7) { --g: #b197fc; animation-delay: -2.5s; }
+.tm-glyph i:nth-child(8) { --g: #ffd43b; animation-delay: -0.2s; }
+.tm-glyph i:nth-child(9) { --g: #74c0fc; animation-delay: -1.1s; }
+@keyframes tm-twinkle {
+  50% {
+    opacity: 1;
+  }
+}
+
+html.tm-lock {
+  overflow: hidden;
+}
+
+/* The dialog */
+dialog.tm {
+  --tm-bg: #0c0c0e;
+  --tm-fg: #eceae4;
+  --tm-mute: #8d8a83;
+  --tm-line: rgba(255, 255, 255, 0.1);
+  --lab: 216px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  width: min(1160px, calc(100vw - 40px));
+  height: min(900px, calc(100dvh - 40px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--tm-bg);
+  color: var(--tm-fg);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+dialog.tm[open] {
+  animation: tm-in 0.6s var(--ease);
+}
+dialog.tm::backdrop {
+  background: rgba(12, 12, 14, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+dialog.tm[open]::backdrop {
+  animation: tm-fade 0.4s ease;
+}
+@keyframes tm-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+@keyframes tm-fade {
+  from {
+    opacity: 0;
+  }
+}
+.tm :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.tm-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 30px 34px 14px;
+  background:
+    radial-gradient(800px 280px at 6% -12%, rgba(177, 151, 252, 0.17), transparent 70%),
+    radial-gradient(700px 260px at 92% -18%, rgba(116, 192, 252, 0.13), transparent 70%),
+    radial-gradient(520px 220px at 52% -26%, rgba(255, 138, 91, 0.1), transparent 70%),
+    var(--tm-bg);
+}
+
+/* Title block */
+.tm-top {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: end;
+  gap: 24px 36px;
+}
+.tm-kick {
+  margin: 0;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tm-mute);
+}
+.tm-kick span {
+  margin-left: 8px;
+  color: var(--tm-fg);
+}
+.tm h2 {
+  margin: 10px 0 8px;
+  font: 400 clamp(38px, 5vw, 58px) / 1 var(--serif);
+  letter-spacing: -0.01em;
+}
+.tm h2 i {
+  padding-right: 0.08em;
+  background: linear-gradient(90deg, #ffd43b, #ff8a5b, #faa2c1, #b197fc, #74c0fc, #63e6be, #ffd43b) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: tm-sheen 9s linear infinite;
+}
+@keyframes tm-sheen {
+  to {
+    background-position: -200% 0;
+  }
+}
+.tm-lede {
+  max-width: 34em;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--tm-mute);
+}
+.tm-x {
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--tm-line);
+  border-radius: 50%;
+  color: var(--tm-fg);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.3s var(--ease);
+}
+.tm-x:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: rotate(90deg);
+}
+.tm-x svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* Counts */
+.tm-stats {
+  display: flex;
+  gap: 28px;
+  margin: 0 0 2px;
+}
+.tm-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+}
+.tm-stats dt {
+  font: 400 10.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tm-mute);
+}
+.tm-stats dd {
+  margin: 0;
+  font: 400 40px/0.9 var(--serif);
+  color: var(--tm-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Area chips and ordering */
+.tm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 20px;
+  margin: 20px 0 10px;
+}
+.tm-sort {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--tm-line);
+  border-radius: 999px;
+}
+.tm-sort button {
+  padding: 6px 13px;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  font: 400 12.5px/1 var(--sans);
+  color: var(--tm-mute);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.tm-sort button:hover {
+  color: var(--tm-fg);
+}
+.tm-sort button[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.tm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 9px;
+  background: none;
+  border: 1px solid var(--tm-line);
+  border-radius: 999px;
+  font: 400 12.5px/1 var(--sans);
+  color: var(--tm-fg);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.tm-chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow: 0 0 8px var(--a);
+}
+.tm-chip:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.tm-chip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--a) 18%, transparent);
+  border-color: color-mix(in srgb, var(--a) 60%, transparent);
+}
+.tm-key {
+  --a: var(--tm-fg);
+  --k: 0.6;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.tm-key .tm-dot {
+  margin-left: 8px;
+  animation: none;
+}
+.tm-rev {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: rgba(255, 212, 59, 0.08);
+  border: 1px solid rgba(255, 212, 59, 0.25);
+  border-radius: 8px;
+  font: 400 12px/1.5 var(--mono);
+  color: #ffe58a;
+}
+.tm-rev b {
+  padding: 0 4px;
+  font-weight: 500;
+}
+.tm-rev .g { outline: 1.5px dashed #fff; }
+.tm-rev .k { outline: 1.5px dotted #fff; }
+.tm-rev .y { outline: 1.5px solid #fff; border-radius: 6px; }
+
+/* The grid. Columns fill the width until they'd drop under 50px,
+   then the map scrolls sideways under the sticky tool names. */
+.tm-scroll {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -34px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  container-type: inline-size;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 26px), transparent);
+}
+.tm-grid {
+  --cw: max(50px, (100cqw - var(--lab) - 90px) / var(--n));
+  position: relative;
+  width: max-content;
+  padding: 0 56px 30px 0;
+}
+.tm-head,
+.tm-row {
+  display: grid;
+  grid-template-columns: var(--lab) repeat(var(--n), var(--cw));
+}
+
+/* Column heads: angled names, then a rail of years */
+.tm-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  grid-template-rows: 100px 24px;
+  background: color-mix(in srgb, var(--tm-bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.tm-corner {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 0 6px 34px;
+  background: var(--tm-bg);
+  font: 400 11px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tm-mute);
+}
+.tm-colh {
+  position: relative;
+  cursor: default;
+  transition: opacity 0.25s;
+}
+.tm-colh span {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform-origin: 0 50%;
+  transform: rotate(-52deg);
+  white-space: nowrap;
+  font: 500 12.5px/1 var(--sans);
+  color: var(--tm-fg);
+  transition: color 0.2s, text-shadow 0.2s;
+}
+.tm-colh.on span {
+  color: #fff;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.6);
+}
+.tm-tick {
+  position: relative;
+  border-top: 1px solid var(--tm-line);
+}
+.tm-tick.ys::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.tm-tick em {
+  position: absolute;
+  left: 6px;
+  top: 7px;
+  font: 400 11px/1 var(--mono);
+  font-style: normal;
+  color: var(--tm-mute);
+}
+
+/* Rows */
+.tm-row {
+  position: relative;
+  height: 28px;
+  align-items: center;
+  transition: background 0.2s;
+}
+.tm-row.on {
+  background: rgba(255, 255, 255, 0.04);
+}
+.tm-lab {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 0 14px 0 34px;
+  background: var(--tm-bg);
+  font-size: 13.5px;
+  cursor: default;
+  outline-offset: -2px;
+  transition: opacity 0.25s, box-shadow 0.2s;
+}
+/* how much of the work a tool runs through, as a wash behind its name */
+.tm-lab::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0 5px 28px;
+  border-radius: 0 6px 6px 0;
+  background: linear-gradient(90deg, var(--a), transparent 90%);
+  opacity: calc(0.02 + var(--k) * 0.16);
+  pointer-events: none;
+}
+.tm-scroll.sx .tm-lab,
+.tm-scroll.sx .tm-corner {
+  box-shadow: 10px 0 14px -10px rgba(0, 0, 0, 0.9);
+}
+.tm-sw {
+  flex: none;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--a);
+  opacity: calc(0.45 + var(--k) * 0.55);
+}
+.tm-lab span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: calc(0.55 + var(--k) * 0.45);
+}
+.tm-lab em {
+  font: 400 11px/1 var(--mono);
+  font-style: normal;
+  color: var(--a);
+  opacity: calc(0.5 + var(--k) * 0.5);
+}
+.tm-row.hot .tm-sw {
+  box-shadow: 0 0 10px var(--a);
+}
+.tm-row.hot .tm-lab span {
+  color: #fff;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--a) 70%, transparent);
+}
+
+/* The thread joins a tool's first use to its last. Busy tools carry a
+   travelling spark. */
+.tm-thread {
+  position: absolute;
+  left: calc(var(--lab) + (var(--first) + 0.5) * var(--cw));
+  width: calc((var(--last) - var(--first)) * var(--cw));
+  top: calc(50% - 1px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--a), color-mix(in srgb, var(--a) 55%, transparent));
+  opacity: calc(0.16 + var(--k) * 0.6);
+  overflow: hidden;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.tm-row.hot .tm-thread {
+  box-shadow: 0 0 10px var(--a);
+}
+.tm-row.hot .tm-thread::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #fff 7%, transparent 14%);
+  transform: translateX(-14%);
+  animation: tm-spark var(--dur) linear var(--dl) infinite;
+}
+@keyframes tm-spark {
+  70%,
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Cells and dots */
+.tm-cell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  transition: background 0.2s;
+}
+.tm-cell.ys {
+  box-shadow: inset 1px 0 rgba(255, 255, 255, 0.06);
+}
+.tm-cell.on {
+  background: rgba(255, 255, 255, 0.045);
+}
+.tm-cell.e::before {
+  content: "";
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.13);
+}
+.tm-dot {
+  display: block;
+  border-radius: 50%;
+  background: var(--a);
+  filter: saturate(calc(0.6 + var(--k) * 0.4));
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+}
+.tm-dot.l3 {
+  width: 12px;
+  height: 12px;
+  box-shadow: 0 0 calc(4px + var(--k) * 14px) var(--a);
+}
+.tm-row.hot .tm-dot.l3 {
+  background: radial-gradient(circle at 50% 45%, #fff 0 20%, var(--a) 62%);
+}
+.tm-dot.l2 {
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 calc(2px + var(--k) * 8px) var(--a);
+}
+.tm-dot.l1 {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--a);
+}
+.tm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Review mode (?review): mark how each dot is known */
+.tm-review .tm-dot.s-g { outline: 1.5px dashed #fff; outline-offset: 3px; }
+.tm-review .tm-dot.s-k { outline: 1.5px dotted rgba(255, 255, 255, 0.8); outline-offset: 3px; }
+.tm-review .tm-dot.s-y { outline: 1.5px solid #fff; outline-offset: 3px; }
+
+/* Hover: light the row and column under the pointer, dim the rest */
+.tm-grid.hl .tm-colh:not(.on),
+.tm-grid.hl .tm-row:not(.on):not(.has) .tm-lab {
+  opacity: 0.3;
+}
+.tm-grid.hl .tm-row:not(.on) .tm-thread {
+  opacity: 0.06;
+}
+.tm-grid.hl .tm-row:not(.on) .tm-cell:not(.on) .tm-dot {
+  opacity: 0.14;
+}
+.tm-row.on .tm-cell.on .tm-dot {
+  transform: scale(1.5);
+}
+
+/* Entrance: names fade in, threads draw and dots pop in a diagonal wave */
+.tm-grid.play .tm-colh {
+  animation: tm-fade 0.6s ease calc(var(--c) * 40ms) backwards;
+}
+.tm-grid.play .tm-tick {
+  animation: tm-fade 0.8s ease 0.2s backwards;
+}
+.tm-grid.play .tm-lab {
+  animation: tm-rise 0.6s var(--ease) calc(var(--r) * 20ms) backwards;
+}
+.tm-grid.play .tm-thread {
+  animation: tm-draw calc(0.3s + (var(--last) - var(--first)) * 45ms) var(--ease)
+    calc(0.25s + var(--r) * 20ms + var(--first) * 45ms) backwards;
+}
+.tm-grid.play .tm-dot {
+  animation: tm-pop 0.55s var(--ease) calc(0.25s + var(--r) * 20ms + var(--c) * 45ms) backwards;
+}
+@keyframes tm-rise {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+@keyframes tm-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes tm-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+/* Tooltip */
+.tm-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 270px;
+  padding: 9px 12px 10px;
+  background: rgba(26, 26, 30, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  font-size: 12.5px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.tm-tip[hidden] {
+  display: none;
+}
+.tm-tip b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+}
+.tm-tip span {
+  color: var(--tm-mute);
+}
+.tm-tip em {
+  margin-top: 3px;
+  font-style: normal;
+  color: var(--a, var(--tm-fg));
+}
+.tm-tip small {
+  font: 400 11px/1.4 var(--mono);
+  color: var(--tm-mute);
+}
+.tm-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0 0;
+  border: 0;
+  font: 400 11px/1 var(--mono);
+  color: var(--tm-mute);
+}
+.tm-foot p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  dialog.tm {
+    --lab: 132px;
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .tm-shell {
+    padding: 20px 16px 10px;
+  }
+  .tm h2 {
+    margin: 10px 0 8px;
+  }
+  .tm-lede {
+    font-size: 14px;
+  }
+  .tm-top {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+  }
+  .tm-top > div {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .tm-stats {
+    gap: 22px;
+  }
+  .tm-stats dd {
+    font-size: 30px;
+  }
+  .tm-x {
+    position: absolute;
+    top: 16px;
+    right: 14px;
+  }
+  .tm-bar {
+    margin: 14px 0 10px;
+  }
+  .tm-legend {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 0 16px;
+    scrollbar-width: none;
+  }
+  .tm-chip {
+    flex: none;
+  }
+  .tm-key {
+    display: none;
+  }
+  .tm-scroll {
+    margin: 0 -16px;
+  }
+  .tm-grid {
+    --cw: max(44px, (100cqw - var(--lab) - 60px) / var(--n));
+    padding-right: 48px;
+  }
+  .tm-corner {
+    padding-left: 16px;
+  }
+  .tm-lab {
+    gap: 8px;
+    padding: 0 8px 0 16px;
+    font-size: 12.5px;
+  }
+  .tm-lab::before {
+    left: 12px;
+  }
+  .tm-lab em {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-glyph i,
+  dialog.tm[open],
+  dialog.tm[open]::backdrop,
+  .tm h2 i,
+  .tm-grid.play *,
+  .tm-row.hot .tm-thread::after {
+    animation: none;
+  }
+  .tm-glyph i {
+    opacity: 1;
+  }
+  .tm-row.hot .tm-thread::after {
+    display: none;
+  }
 }
 
 /* =========================================================

@@ -4,7 +4,7 @@ Static site (`index.html`, `style.css`, `script.js`, `blog/`) plus the "Ask an A
 
 ## Releasing CSS and JS changes
 
-The host tells browsers to cache `style.css` and `script.js` for 4 hours. When you change either, bump the `?v=` on its tag in `index.html`, so returning visitors don't get new HTML with old styles.
+The host tells browsers to cache `style.css` and `script.js` for 4 hours. When you change either, bump the `?v=` on its tag in `index.html`, so returning visitors don't get new HTML with old styles. `script.js` loads `toolmap.js` and holds its `?v=`, so a change to `toolmap.js` means bumping both.
 
 ## Chatbot coverage check (mandatory)
 

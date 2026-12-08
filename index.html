@@ -24,7 +24,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=20261208" />
+    <link rel="stylesheet" href="style.css?v=20261208-2" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -57,7 +57,14 @@
           <h1>Hi, I'm <i>Punji</i></h1>
           <p class="aka">(Short for Punjaya)</p>
           <p class="intro">
-            I've built AI systems that fly on drones and ones that run without the internet. Now I research how to keep frontier AI in check and explain it to people who don't work in it. Next, I want to build safe, reliable systems as an embedded, robotics or AI engineer.
+            Most of my work has been getting AI to run locally, whether on a
+            <a class="proof" href="#awards" style="--c: #c92a2a" data-tip="Finalist, Australian AI Awards 2024">drone mid-flight</a>,
+            on <a class="proof" href="#zara" style="--c: #d9531e" data-tip="Zara LM · used by Australian Government teams">government systems where no document ever leaves the premises</a>,
+            or on <a class="proof" href="#voice-ai" style="--c: #0c8a8f" data-tip="Engineering for Change Fellow · featured by ASME">cheap phones with unreliable internet</a>.
+            Now I want to help build the next generation of safe robots. I'm also worried about where AI is heading, so I do
+            <a class="proof" href="#ai-control" style="--c: #3b5bdb" data-tip="Tested 13 AI monitors on 500 coding problems">safety research</a>
+            and <a class="proof" href="#writing" style="--c: #1f6b52" data-tip="The Pivot's Archive on Substack">write about it</a>
+            for people who don't work in AI.
           </p>
           <div class="links">
             <a href="mailto:punjayawick@gmail.com">Email</a>
@@ -119,7 +126,7 @@
             <h3>2026</h3>
             <div>
               <!-- AI control -->
-              <article class="entry" style="--c: #3b5bdb">
+              <article class="entry" id="ai-control" style="--c: #3b5bdb">
                 <div class="meta label">
                   <span class="kind">AI safety research</span>
                   <span>Oct – Nov 2026</span>
@@ -199,7 +206,7 @@
               </article>
 
               <!-- Writing -->
-              <article class="entry" style="--c: #1f6b52">
+              <article class="entry" id="writing" style="--c: #1f6b52">
                 <div class="meta label">
                   <span class="kind">Writing</span>
                   <span class="live">Since Sep 2026</span>
@@ -207,12 +214,12 @@
                 <h4>Explaining AI to people who don't work in it</h4>
                 <p class="org">The Pivot's Archive · Substack</p>
                 <p class="why">
-                  Most people will live with AI's consequences without ever
-                  reading a research paper. I write for them: simple,
-                  easy-to-digest explainers with hand-made visuals, without the
-                  hype or doom. The goal is to help people form their own view.
+                    Most people will live with AI's consequences without ever
+                    reading a research paper. I write for them, with a focus on simple,
+                    easy-to-digest examples. My goal is to help people stay informed about,
+                    what is undoubtably, the most transformative technology in human history.
                 </p>
-                <p>Every essay also gets a hand-built interactive version you scroll through.</p>
+                <p>Every essay also gets an interactive version you can scroll through.</p>
                 <div class="media bare">
                   <div class="v v-paper">
                     <div class="vp-card" style="--r: -1.6deg">
@@ -524,7 +531,7 @@
             <h3>2025</h3>
             <div>
               <!-- Zara LM -->
-              <article class="entry" style="--c: #d9531e">
+              <article class="entry" id="zara" style="--c: #d9531e">
                 <div class="meta label">
                   <span class="kind">Work</span>
                   <span>2025 – 2026</span>
@@ -565,7 +572,7 @@
               </article>
 
               <!-- Voice AI -->
-              <article class="entry" style="--c: #0c8a8f">
+              <article class="entry" id="voice-ai" style="--c: #0c8a8f">
                 <div class="meta label">
                   <span class="kind">Fellowship</span>
                 </div>
@@ -613,7 +620,7 @@
             <h3>2024</h3>
             <div>
               <!-- AI Awards -->
-              <article class="entry port" style="--c: #c92a2a">
+              <article class="entry port" id="awards" style="--c: #c92a2a">
                 <div class="meta label">
                   <span class="kind">Recognition</span>
                 </div>
@@ -803,6 +810,9 @@
                   <li><img src="./assets/icons/tech-stm32-sm.png" alt="" width="30" height="30" loading="lazy" />STM32</li>
                   <li><img src="./assets/icons/tech-altium-sm.png" alt="" width="30" height="30" loading="lazy" />Altium</li>
                 </ul>
+                <!-- Tool map, hidden for now. Uncomment to show it (toolmap.js, loaded by script.js section 5).
+                <button class="tm-open" type="button" aria-haspopup="dialog"><span class="tm-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Where I've used each tool</button>
+                -->
               </div>
             </div>
           </div>
@@ -825,6 +835,6 @@
       <footer>© 2026 Punjaya Wickramasinghe</footer>
     </main>
 
-    <script src="script.js?v=20261111"></script>
+    <script src="script.js?v=20261208"></script>
   </body>
 </html>
