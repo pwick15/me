@@ -24,7 +24,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=20261208-2" />
+    <link rel="stylesheet" href="style.css?v=20261208-3" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -634,21 +634,18 @@
               </article>
 
               <!-- Change detection -->
-              <article class="entry" style="--c: #c92a2a">
+              <article class="entry" id="geodrones" style="--c: #c92a2a">
                 <div class="meta label">
                   <span class="kind">Work</span>
                 </div>
                 <h4>AI Change Detection Platform</h4>
                 <p class="org">Mechatronics Engineer · Geodrones Australia</p>
                 <p>
-                  Fused camera and LiDAR on the drone itself to detect changes
-                  across a site in near real time. I also built secure in-flight
-                  mission swapping, and the STM32 firmware that configures the
-                  battery charger in our battery management system.
+                  Fused camera and LiDAR on the edge, and leveraged both supervised
+                  and unsupervised neural networks, to detect changes
+                  across a site in near real time. It ran on an NVIDIA Jetson,
+                  with ROS (C++ and Python) managing the data flow.
                 </p>
-                <ul class="outs">
-                  <li>Demoed to industry leaders at October Sky 2024</li>
-                </ul>
                 <div class="media">
                   <div class="v v-change" role="img" aria-label="Two aerial views of the same site. In the live view, a new vehicle is boxed and labelled as a detected change.">
                     <svg viewBox="0 0 520 200">
@@ -676,6 +673,15 @@
                       <text x="260" y="104" text-anchor="middle" class="cd-delta">Δ</text>
                     </svg>
                   </div>
+                </div>
+                <div class="also">
+                  <span class="label">Also at Geodrones</span>
+                  <ul>
+                    <li>Built secure in-flight mission swapping (AI Awards finalist entry) and demoed it to industry leaders at October Sky 2024</li>
+                    <li>Wrote the STM32 firmware that configured the battery charger in our battery management system</li>
+                    <li>Designed a basic PCB in Altium</li>
+                    <li>Tuned and integrated an open-source visual-inertial estimator into AirSim, the first step towards Geodrones flying without GPS</li>
+                  </ul>
                 </div>
               </article>
             </div>
@@ -714,7 +720,7 @@
 
           <!-- ======================= MORE ======================= -->
           <details class="more">
-            <summary>More projects <span class="label">6</span></summary>
+            <summary>More projects <span class="label">5</span></summary>
             <div class="row">
               <span class="label">Jul 2026</span>
               <img src="./assets/projects/project-travelbuddy-dot.webp" alt="" loading="lazy" />
@@ -734,11 +740,6 @@
               <span class="label">Feb 2026</span>
               <img src="./assets/projects/project-trip-planner.webp" alt="" loading="lazy" />
               <div><b>Trip planner</b><p>A calendar built for trips, with your route drawn on a live map as you plan.</p><a href="https://github.com/pwick15/trip-planner" target="_blank" rel="noopener">Code<span class="ext" aria-hidden="true"></span></a></div>
-            </div>
-            <div class="row">
-              <span class="label">2024</span>
-              <img src="./assets/projects/project-gps-denied.webp" alt="" loading="lazy" />
-              <div><b>GPS-denied navigation in simulation</b><p>Tuned and integrated an open-source visual-inertial estimator into AirSim, the first step towards Geodrones flying without GPS.</p></div>
             </div>
             <div class="row">
               <span class="label">Nov 2024</span>

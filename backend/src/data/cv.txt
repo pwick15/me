@@ -62,14 +62,14 @@
 
 **Geodrones Australia** | Nov 2023 – Dec 2024, Canberra
 
-* **Tech Stack:** C, C++, ROS, Gazebo, Docker, Altium, STM32, RTOS, I2C, PyTorch
+* **Tech Stack:** C, C++, Python, ROS, Gazebo, Docker, NVIDIA Jetson, Altium, STM32, RTOS, I2C, PyTorch
 * **Accolade:** Finalist, Australian AI Awards 2024 (AI Innovator in Defence and National Security), for the secure real-time mission swapping system. Finalists: https://australianaiawards.com.au/winners/2024-winners-and-finalists
 * Developed secure real-time mission swapping, so the drones could switch missions in flight (Docker). Earlier write-ups call it task swapping. Punji built it with Darcy Slevin, his supervisor, and no one else worked on it. There's no public write-up of it beyond the finalists list.
-* Deployed a real-time AI change detection platform on the drones, fusing camera and LiDAR (C++, PyTorch).
-* Adapted an open-source GPS-denied state estimator for the drones (ROS, Gazebo).
+* Deployed a real-time AI change detection platform on the drones, fusing camera and LiDAR and using both supervised and unsupervised neural networks. It ran onboard on an NVIDIA Jetson, in C++ and Python (PyTorch), with ROS managing the data flow.
+* Tuned and integrated an open-source visual-inertial state estimator into the AirSim simulator, the first step towards Geodrones' drones flying without GPS. ROS and Gazebo were used at other stages of that work.
 * Wrote STM32 firmware in C, running on an RTOS, to configure a 3.2kW MEAN WELL DBU-3200 battery charger in the drones' battery management system, over I2C (PMBus).
 * His one PCB was a basic LED board, designed in Altium.
-* Pitched the technology to industry VIPs at October Sky 2024.
+* Pitched and demoed the mission swapping to industry VIPs at October Sky 2024.
 * Supervised by Darcy Slevin, Geodrones' Software Lead.
 
 
