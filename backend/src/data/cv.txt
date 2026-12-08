@@ -64,7 +64,7 @@
 
 * **Tech Stack:** C, C++, ROS, Gazebo, Docker, Altium, STM32, RTOS, I2C, PyTorch
 * **Accolade:** Finalist, Australian AI Awards 2024 (AI Innovator in Defence and National Security), for the secure real-time mission swapping system. Finalists: https://australianaiawards.com.au/winners/2024-winners-and-finalists
-* Developed secure real-time mission swapping, so the drones could switch missions in flight (Docker). Earlier write-ups call it task swapping.
+* Developed secure real-time mission swapping, so the drones could switch missions in flight (Docker). Earlier write-ups call it task swapping. Punji built it with Darcy Slevin, his supervisor, and no one else worked on it. There's no public write-up of it beyond the finalists list.
 * Deployed a real-time AI change detection platform on the drones, fusing camera and LiDAR (C++, PyTorch).
 * Adapted an open-source GPS-denied state estimator for the drones (ROS, Gazebo).
 * Wrote STM32 firmware in C, running on an RTOS, to configure a 3.2kW MEAN WELL DBU-3200 battery charger in the drones' battery management system, over I2C (PMBus).

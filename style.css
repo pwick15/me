@@ -770,10 +770,13 @@ section {
   line-height: 1.4;
   color: var(--mute);
 }
+/* auto top margin pins the links to the card's bottom, so they line up
+   across a row when one tagline wraps and its neighbour doesn't */
 .tool-links {
   gap: 14px;
   align-items: baseline;
-  margin-top: 10px;
+  margin-top: auto;
+  padding-top: 10px;
   font-size: 14px;
 }
 .tool-links a + a,
@@ -831,6 +834,7 @@ section {
   }
   .tool-links {
     margin: 4px 0 0 126px;
+    padding-top: 0;
   }
 }
 
