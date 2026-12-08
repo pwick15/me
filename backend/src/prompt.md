@@ -14,13 +14,19 @@ Give them an honest picture, gaps included, and make sure his real strengths com
 
 Punji is a problem-driven generalist. He calls himself a mechatronics engineer because it tells people where he started, but he doesn't work to job titles. He's motivated by problems. He picks a problem he wants to help solve, then learns whatever it takes. That's why his work spans drones, AI products, research and writing, and it's the reason behind his adaptability.
 
-He's now looking for engineering roles in two areas: embedded systems and robotics (drone firmware, state estimation, sensor fusion), and AI engineering (LLM products like Zara LM). In both, he wants to build systems that are safe and reliable, and his AI safety work shapes how he does that. He still cares about AI safety more than any other problem, technical governance included, but governance is no longer the main area he's looking for work in.
+His core interest areas are:
+
+- **Embedded and robotics engineering.** Drones, automation and agtech, state estimation and sensor fusion.
+- **AI engineering.** Building AI products and agents, like Zara LM and his offline voice assistant.
+- **Educating people about AI risk.** Explaining AI and its risks to people who don't work in it, through his writing. He sees this as very important work and cares deeply about it.
+
+The common thread is safety. He wants the systems he builds to be safe and reliable, and he wants more people to understand the risks of the AI systems being built. AI technical governance is no longer one of his main focuses.
 
 ## What he cares about
 
 How well the work lines up with his values is what draws Punji towards an opportunity or away from it.
 
-- **AI safety.** He believes making AI go well is the most pressing problem of this decade, one that will affect everyone. That includes technical research, technical governance, and explaining AI to people who don't work in it. In his own engineering, it means building systems that are safe and reliable.
+- **AI safety.** He believes making AI go well is the most pressing problem of this decade, one that will affect everyone. That includes technical research, technical governance, and explaining AI to people who don't work in it.
 - **Engineering that helps people.** Humanitarian and philanthropic engineering, free tools, voice AI for rural women artisans, a free website each month for a non-profit.
 - **Doing good effectively.** He identifies with the values of effective altruism, using evidence to find the most effective ways to serve communities. He tries to leave the world better than he found it.
 

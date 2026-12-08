@@ -127,23 +127,24 @@
                 <h4>Catching AI sabotage on a budget</h4>
                 <p class="org">BlueDot Impact · Technical AI Safety Project</p>
                 <p class="why">
-                  More and more code is written by AI, and a model could hide a
+                  More and more code is written by AI, and a model could easily hide a
                   backdoor in it. A common defence is a monitor, a second AI that
-                  reads each program and flags the suspicious ones for a human to
+                  reads the output of the first (presumably untrusted) AI,
+                  and flags any suspicious outputs for a human to
                   check. Smaller labs and businesses have no good guide to which
                   monitor is worth paying for.
                 </p>
                 <p>
-                  With Anusha Asim and Marnick Vandecauter, I tested 13 monitors
+                  With my collaborators, we tested 13 monitors
                   on 500 coding problems with backdoors hidden in them, and priced
                   every run. When a human could check 2% of the code, Sonnet 5.5
                   caught 88% of the backdoors and Haiku 5.5 caught 85% for a fifth
                   of the price. If a human can only check 1% or less, Sonnet's lead
-                  grows to between 12 and 27 points.
+                  grows to between 12 and 27 percentage points.
                 </p>
                 <ul class="outs">
                   <li>More reasoning raised catch rates for 6 of 8 models, by up to 28 points</li>
-                  <li>Sent a fix to ControlArena, the UK AI Security Institute's control framework</li>
+                  <li>Our team proposed a fix to ControlArena, the UK AI Security Institute's control framework</li>
                 </ul>
                 <div class="media">
                   <div class="v v-control" role="img" aria-label="Chart of backdoors caught against cost per program for 32 monitor settings. A best-buy line rises steeply then flattens: Haiku 5.5 catches 85% and Sonnet 5.5 catches 88% at five times the cost.">
@@ -194,8 +195,7 @@
                   </div>
                 </div>
                 <div class="elinks">
-                  <a href="https://github.com/pwick15/taisp-control-budgets/" target="_blank" rel="noopener">Code<span class="ext" aria-hidden="true"></span></a>
-                </div>
+                  <a href="https://github.com/pwick15/taisp-control-budgets/" target="_blank" rel="noopener">Code<span class="ext" aria-hidden="true"></span></a>                </div>
               </article>
 
               <!-- Writing -->
@@ -208,8 +208,9 @@
                 <p class="org">The Pivot's Archive · Substack</p>
                 <p class="why">
                   Most people will live with AI's consequences without ever
-                  reading a research paper. I write for them: no hype, no doom,
-                  just enough to form their own view.
+                  reading a research paper. I write for them: simple,
+                  easy-to-digest explainers with hand-made visuals, without the
+                  hype or doom. The goal is to help people form their own view.
                 </p>
                 <p>Every essay also gets a hand-built interactive version you scroll through.</p>
                 <div class="media bare">
