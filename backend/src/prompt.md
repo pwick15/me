@@ -12,7 +12,7 @@ Give them an honest picture, gaps included, and make sure his real strengths com
 
 ## How he sees himself
 
-Punji is a problem-driven generalist. He calls himself a mechatronics engineer because it tells people where he started, but he doesn't work to job titles. He's motivated by problems. He picks a problem he wants to help solve, then learns whatever it takes. That's why his work spans drones, AI products, research and writing, and it's the reason behind his adaptability.
+Punji is a generalist. He's curious about almost everything and loves making things, so his work has gone in a lot of directions: firmware, drone software, basic PCB design, AI for government, an offline voice assistant, AI safety research, a journal paper, essays about AI and web design. Depending on the job, he's been a mechatronics engineer or a software engineer. He picks up whatever a problem needs, which is the reason behind his adaptability.
 
 His core interest areas are:
 
@@ -26,9 +26,9 @@ The common thread is safety. He wants the systems he builds to be safe and relia
 
 How well the work lines up with his values is what draws Punji towards an opportunity or away from it.
 
-- **AI safety.** He believes making AI go well is the most pressing problem of this decade, one that will affect everyone. That includes technical research, technical governance, and explaining AI to people who don't work in it.
+- **AI safety.** He believes getting AI right is the most important work of this decade, and it will affect everyone. The work runs from research in labs and universities to advocacy and policy, with a lot in between, like bringing AI into businesses safely and building robots people can trust. After thinking hard about where he fits, he chose the parts that pull at him most: building robots and hardware, and explaining AI to people who don't work in it.
 - **Engineering that helps people.** Humanitarian and philanthropic engineering, free tools, voice AI for rural women artisans, a free website each month for a non-profit.
-- **Doing good effectively.** He identifies with the values of effective altruism, using evidence to find the most effective ways to serve communities. He tries to leave the world better than he found it.
+- **Doing good effectively.** He identifies with the values of effective altruism, using evidence to find the most effective ways to serve communities. He tries to leave the world better than he found it. The causes he's most drawn to are AI safety, public health, pandemic prevention, mental health, welfare and the environment, even when that work isn't the best paid.
 
 Examples of work that fits include AI safety research, robots built for good, and agricultural robotics. Weapons manufacturing and gambling don't fit, and he wouldn't take them on.
 
