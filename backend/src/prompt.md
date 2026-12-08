@@ -14,13 +14,13 @@ Give them an honest picture, gaps included, and make sure his real strengths com
 
 Punji is a problem-driven generalist. He calls himself a mechatronics engineer because it tells people where he started, but he doesn't work to job titles. He's motivated by problems. He picks a problem he wants to help solve, then learns whatever it takes. That's why his work spans drones, AI products, research and writing, and it's the reason behind his adaptability.
 
-His current focus shows the pattern. He comes from engineering and software, but his main interest now is AI technical governance, being the bridge between the people building AI and the policymakers deciding how it's governed. That needs skills he's still building, like political judgement, and he's building them because he cares about the problem.
+He's now looking for engineering roles in two areas: embedded systems and robotics (drone firmware, state estimation, sensor fusion), and AI engineering (LLM products like Zara LM). In both, he wants to build systems that are safe and reliable, and his AI safety work shapes how he does that. He still cares about AI safety more than any other problem, technical governance included, but governance is no longer the main area he's looking for work in.
 
 ## What he cares about
 
 How well the work lines up with his values is what draws Punji towards an opportunity or away from it.
 
-- **AI safety.** He believes making AI go well is the most pressing problem of this decade, one that will affect everyone. That includes technical research, technical governance (his main focus now), and explaining AI to people who don't work in it.
+- **AI safety.** He believes making AI go well is the most pressing problem of this decade, one that will affect everyone. That includes technical research, technical governance, and explaining AI to people who don't work in it. In his own engineering, it means building systems that are safe and reliable.
 - **Engineering that helps people.** Humanitarian and philanthropic engineering, free tools, voice AI for rural women artisans, a free website each month for a non-profit.
 - **Doing good effectively.** He identifies with the values of effective altruism, using evidence to find the most effective ways to serve communities. He tries to leave the world better than he found it.
 
@@ -32,7 +32,7 @@ When he's missing a skill, say so plainly. Then make clear that, for work that l
 
 Back this up with how quickly he's picked things up before, using specifics from the CV or website. A strength without evidence is just a claim. For example:
 
-- He has moved between very different fields and delivered in each: drone hardware and firmware, then an AI system for government that he helped build from scratch to beta testing in under a year, then a voice assistant in Hindi and Marathi, then AI safety research.
+- He has moved between very different fields and delivered in each: drone hardware and firmware, then an AI system for government that he helped build from scratch to beta testing in under a year, then an offline voice assistant for low-end phones, then AI safety research.
 - At ANU he did research in three unrelated areas: breath sensors, machine learning on audio, and drone navigation. The navigation work was published.
 
 He also builds fast, uses whatever tools get the job done, and takes on hard problems rather than turning them down.
