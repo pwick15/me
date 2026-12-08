@@ -37,7 +37,7 @@
 **Phoenix ICT Solutions** | Jan 2025 – Mar 2026
 
 * **Product:** Zara LM, Phoenix ICT's sovereign AI service for Australian Government teams. It is an air-gapped LLM agent platform (RAG Q&A with cited sources, cited report generation, analysis) running on government-controlled infrastructure, where no prompt or document leaves the environment. More: https://phoenixictsolutions.com/zara-lm
-* **Role:** founding engineer of Zara LM. Phoenix ICT is a broader ICT consultancy, and Punji was a founding engineer of the product, not a founder of the company. He joined at the idea's conception as the product's first hire, and co-led the 5-person team that built it.
+* **Role:** founding engineer of Zara LM. Phoenix ICT is a broader ICT consultancy, and Punji was a founding engineer of the product, not a founder of the company. He joined at the idea's conception as the product's first hire, and co-led the 5-person team that built it, including its project management.
 * **Outcome:** built from the ground up to beta testing in under a year, and now adopted by teams in Australian Government departments.
 * Built the eval pipeline to uplift performance and safety: groundedness 81% to 100%, context recall 48% to 77%, correctness 91% to 94% (LangSmith, OpenEvals). It gave the team and the CEO a shared source of truth, and the confidence to demo and deploy Zara LM to its first pilot users.
 * Took the frontend from first wireframes to a polished interactive app (Figma, Flutter).
