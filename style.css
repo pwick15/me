@@ -100,10 +100,7 @@ img {
   color: var(--fg);
   font-weight: 500;
 }
-.nav-links a.out {
-  color: var(--fg);
-  font-weight: 500;
-}
+/* Off-site links look like the rest; the arrow alone marks them. */
 .nav-links a.out .ext {
   margin-left: 3px;
 }
