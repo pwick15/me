@@ -351,3 +351,143 @@ document.addEventListener("DOMContentLoaded", () => {
     if (await load()) window.toolMap.open();
   });
 });
+
+// ==========================================
+// 6. WORK FILTERS
+// Each project lists its categories as .tag spans. Picking categories shows
+// the projects tagged with any of them. The bar docks under the nav for as
+// long as the Work section is on screen, measured rather than left to CSS
+// sticky, so it can't scroll out of view.
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const bar = document.getElementById("filters");
+  const work = document.getElementById("work");
+  const nav = document.getElementById("nav");
+  if (!bar || !work || !nav) return;
+
+  const root = document.documentElement;
+  const slot = bar.parentElement;
+  const buttons = [...bar.querySelectorAll("button")];
+  const items = [...work.querySelectorAll("article.entry, .more .row")].map((el) => ({
+    el,
+    cats: [...el.querySelectorAll(".tag")].map((t) => t.dataset.cat),
+  }));
+  const more = work.querySelector(".more");
+  const moreCount = more && more.querySelector("summary .label");
+  const moreTotal = moreCount && moreCount.textContent;
+  let moreOpenedByFilter = false;
+  const selected = new Set();
+
+  buttons.forEach((b) => {
+    const cat = b.dataset.cat;
+    b.querySelector(".n").textContent = cat
+      ? items.filter((i) => i.cats.includes(cat)).length
+      : items.length;
+  });
+  bar.hidden = false;
+
+  function dock() {
+    const top = Math.max(0, nav.getBoundingClientRect().bottom);
+    const h = bar.offsetHeight;
+    const s = slot.getBoundingClientRect();
+    const w = work.getBoundingClientRect();
+    const docked = s.top <= top && w.bottom > top;
+    if (docked !== bar.classList.contains("docked")) {
+      slot.style.height = docked ? `${h}px` : "";
+      bar.classList.toggle("docked", docked);
+    }
+    if (docked) {
+      // At the end of Work it slides up under the nav, as sticky would.
+      bar.style.top = `${Math.min(top, w.bottom - h)}px`;
+      bar.style.left = `${s.left}px`;
+      bar.style.width = `${s.width}px`;
+    } else {
+      bar.style.top = bar.style.left = bar.style.width = "";
+    }
+    // Year labels and anchor jumps clear the nav plus the bar.
+    root.style.setProperty("--filters-stack", `${top + h + 14}px`);
+  }
+
+  function apply() {
+    const any = selected.size > 0;
+    buttons.forEach((b) => {
+      b.setAttribute("aria-pressed", b.dataset.cat ? selected.has(b.dataset.cat) : !any);
+    });
+    work.classList.toggle("filtering", any);
+    items.forEach(({ el, cats }) => {
+      el.classList.toggle("filtered-out", any && !cats.some((c) => selected.has(c)));
+      el.querySelectorAll(".tag").forEach((t) =>
+        t.classList.toggle("match", selected.has(t.dataset.cat)),
+      );
+    });
+    work.querySelectorAll(".pause").forEach((p) => p.classList.toggle("filtered-out", any));
+    work.querySelectorAll(".year").forEach((y) => {
+      y.classList.toggle("filtered-out", !y.querySelector("article:not(.filtered-out)"));
+    });
+    if (more) {
+      const shown = more.querySelectorAll(".row:not(.filtered-out)").length;
+      more.classList.toggle("filtered-out", shown === 0);
+      if (moreCount) moreCount.textContent = any ? shown : moreTotal;
+      if (any && shown && !more.open) {
+        more.open = true;
+        moreOpenedByFilter = true;
+      } else if (!any && moreOpenedByFilter) {
+        more.open = false;
+        moreOpenedByFilter = false;
+      }
+    }
+    // The choice lives in the address, so a link like ?for=robotics opens filtered.
+    const url = new URL(location.href);
+    if (any) url.searchParams.set("for", [...selected].join(","));
+    else url.searchParams.delete("for");
+    history.replaceState(history.state, "", url);
+    dock();
+    // On phones the bar scrolls sideways: bring the first selected filter into view.
+    const first = bar.querySelector('[aria-pressed="true"]');
+    if (first && bar.scrollWidth > bar.clientWidth) {
+      const b = bar.getBoundingClientRect();
+      const f = first.getBoundingClientRect();
+      if (f.left < b.left || f.right > b.right) bar.scrollLeft += f.left - b.left - 8;
+    }
+  }
+
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const cat = b.dataset.cat;
+    if (!cat) selected.clear();
+    else if (selected.has(cat)) selected.delete(cat);
+    else selected.add(cat);
+    const wasDocked = bar.classList.contains("docked");
+    apply();
+    // Deep in the list, what's above just changed: restart at the first result.
+    if (wasDocked) {
+      window.scrollTo({ top: slot.getBoundingClientRect().top + scrollY - nav.getBoundingClientRect().bottom });
+    }
+  });
+
+  // A link to a project the filters hide (the intro's, the chatbot's) clears them first.
+  const hiddenTarget = (hash) => {
+    const el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    return el && el.closest(".filtered-out");
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a && hiddenTarget(a.getAttribute("href"))) {
+      selected.clear();
+      apply();
+    }
+  });
+
+  const wanted = new URL(location.href).searchParams.get("for");
+  (wanted || "").split(",").forEach((c) => {
+    if (buttons.some((b) => b.dataset.cat === c)) selected.add(c);
+  });
+  apply();
+  if (hiddenTarget(location.hash)) {
+    selected.clear();
+    apply();
+  }
+  window.addEventListener("scroll", dock, { passive: true });
+  window.addEventListener("resize", dock);
+});

@@ -32,6 +32,8 @@
 
 ## Work Experience
 
+On punjaya.com, each project in the Work section is tagged by type, and visitors can filter by one or more: AI systems, Robotics & embedded, System design, Startups & products (startup or new-product work: Geodrones, Zara LM, Pivotr Studio and his free web tools), and Research & writing. A link like punjaya.com/?for=robotics opens the page already filtered.
+
 ### Founding Engineer, Zara LM
 
 **Phoenix ICT Solutions** | Jan 2025 – Mar 2026
@@ -63,6 +65,7 @@
 
 **Geodrones Australia** | Nov 2023 – Dec 2024, Canberra
 
+* **Context:** Geodrones Australia is a drone startup.
 * **Tech Stack:** C, C++, Python, ROS, Gazebo, Docker, NVIDIA Jetson, Altium, STM32, RTOS, I2C, PyTorch
 * **Accolade:** Finalist, Australian AI Awards 2024 (AI Innovator in Defence and National Security), for the secure real-time mission swapping system. Finalists: https://australianaiawards.com.au/winners/2024-winners-and-finalists
 * Developed secure real-time mission swapping, so the drones could switch missions in flight (Docker). Earlier write-ups call it task swapping. Punji built it with Darcy Slevin, his supervisor, and no one else worked on it. There's no public write-up of it beyond the finalists list.

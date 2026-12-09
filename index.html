@@ -24,7 +24,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=20261209" />
+    <link rel="stylesheet" href="style.css?v=20261209-2" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -120,6 +120,16 @@
         <!-- WORK -->
         <section id="work">
           <div class="sec-h"><h2>Work</h2><span class="label">Newest first</span></div>
+          <div class="filters-slot">
+            <div class="filters" id="filters" role="group" aria-label="Filter my work by type" hidden>
+              <button type="button" aria-pressed="true">All <span class="n"></span></button>
+              <button type="button" data-cat="ai" aria-pressed="false">AI systems <span class="n"></span></button>
+              <button type="button" data-cat="robotics" aria-pressed="false">Robotics &amp; embedded <span class="n"></span></button>
+              <button type="button" data-cat="systems" aria-pressed="false">System design <span class="n"></span></button>
+              <button type="button" data-cat="startup" aria-pressed="false">Startups &amp; products <span class="n"></span></button>
+              <button type="button" data-cat="research" aria-pressed="false">Research &amp; writing <span class="n"></span></button>
+            </div>
+          </div>
 
           <!-- ======================= 2026 ======================= -->
           <div class="year">
@@ -130,6 +140,7 @@
                 <div class="meta label">
                   <span class="kind">AI safety research</span>
                   <span>Oct – Nov 2026</span>
+                  <span class="tags"><span class="tag" data-cat="ai">AI</span><span class="tag" data-cat="research">Research</span></span>
                 </div>
                 <h4>Catching AI sabotage on a budget</h4>
                 <p class="org">BlueDot Impact · Technical AI Safety Project</p>
@@ -208,6 +219,7 @@
                 <div class="meta label">
                   <span class="kind">Writing</span>
                   <span class="live">Live</span>
+                  <span class="tags"><span class="tag" data-cat="research">Research</span></span>
                 </div>
                 <h4>Explaining AI to people who don't work in it</h4>
                 <p class="org">The Pivot's Archive · Substack</p>
@@ -253,6 +265,7 @@
                 <div class="meta label">
                   <span class="kind">Business</span>
                   <span class="live">Live</span>
+                  <span class="tags"><span class="tag" data-cat="startup">Startup</span></span>
                 </div>
                 <h4>Pivotr Studio</h4>
                 <p class="org">My web studio for small businesses</p>
@@ -287,6 +300,7 @@
                 <div class="meta label">
                   <span class="kind">Software</span>
                   <span class="live">Live</span>
+                  <span class="tags"><span class="tag" data-cat="startup">Startup</span></span>
                 </div>
                 <h4>Tools I couldn't find, so I built them</h4>
                 <p class="org">The alternatives were paid, or didn't exist</p>
@@ -530,6 +544,7 @@
                 <div class="meta label">
                   <span class="kind">Work</span>
                   <span>2025 – 2026</span>
+                  <span class="tags"><span class="tag" data-cat="ai">AI</span><span class="tag" data-cat="systems">Systems</span><span class="tag" data-cat="startup">Startup</span></span>
                 </div>
                 <h4>Zara LM: sovereign AI for government</h4>
                 <p class="org">Founding Engineer · Phoenix ICT Solutions</p>
@@ -567,6 +582,7 @@
               <article class="entry" id="voice-ai" style="--c: #0c8a8f">
                 <div class="meta label">
                   <span class="kind">Fellowship</span>
+                  <span class="tags"><span class="tag" data-cat="ai">AI</span><span class="tag" data-cat="systems">Systems</span></span>
                 </div>
                 <h4>Voice AI for women artisans in rural India</h4>
                 <p class="org">Engineering for Change Fellow · Resham Sutra</p>
@@ -615,6 +631,7 @@
               <article class="entry port" id="awards" style="--c: #c92a2a">
                 <div class="meta label">
                   <span class="kind">Recognition</span>
+                  <span class="tags"><span class="tag" data-cat="robotics">Robotics</span><span class="tag" data-cat="ai">AI</span></span>
                 </div>
                 <h4>Finalist, Australian AI Awards</h4>
                 <p class="org">AI Innovator in Defence and National Security</p>
@@ -629,6 +646,7 @@
               <article class="entry" id="geodrones" style="--c: #c92a2a">
                 <div class="meta label">
                   <span class="kind">Work</span>
+                  <span class="tags"><span class="tag" data-cat="ai">AI</span><span class="tag" data-cat="robotics">Robotics</span><span class="tag" data-cat="systems">Systems</span><span class="tag" data-cat="startup">Startup</span></span>
                 </div>
                 <h4>AI Change Detection Platform</h4>
                 <p class="org">Mechatronics Engineer · Geodrones Australia</p>
@@ -686,6 +704,7 @@
               <article class="entry" id="navigation" style="--c: #7b2cbf">
                 <div class="meta label">
                   <span class="kind">Research</span>
+                  <span class="tags"><span class="tag" data-cat="robotics">Robotics</span><span class="tag" data-cat="research">Research</span></span>
                 </div>
                 <h4>Navigation that holds up when GPS lags</h4>
                 <p class="org">Honours research · ANU</p>
@@ -722,12 +741,12 @@
             <div class="row">
               <span class="label">Jul 2026</span>
               <img src="./assets/projects/project-ekf-slam-sim.webp" alt="" loading="lazy" />
-              <div><b>EKF-SLAM simulator</b><p>An interactive rover sim for building intuition about how robots map a space while locating themselves in it.</p><a href="https://github.com/pwick15/ekf-slam-sim" target="_blank" rel="noopener">Code<span class="ext" aria-hidden="true"></span></a></div>
+              <div><b>EKF-SLAM simulator</b><span class="tags"><span class="tag" data-cat="robotics">Robotics</span></span><p>An interactive rover sim for building intuition about how robots map a space while locating themselves in it.</p><a href="https://github.com/pwick15/ekf-slam-sim" target="_blank" rel="noopener">Code<span class="ext" aria-hidden="true"></span></a></div>
             </div>
             <div class="row">
               <span class="label">Feb 2026</span>
               <img src="./assets/projects/project-workaway-dot-ai.webp" alt="" loading="lazy" />
-              <div><b>workaway.ai</b><p>An AI filter for Workaway listings that finds hosts matching how you actually want to travel.</p><a href="https://github.com/pwick15/workaway.ai" target="_blank" rel="noopener">Code<span class="ext" aria-hidden="true"></span></a></div>
+              <div><b>workaway.ai</b><span class="tags"><span class="tag" data-cat="ai">AI</span></span><p>An AI filter for Workaway listings that finds hosts matching how you actually want to travel.</p><a href="https://github.com/pwick15/workaway.ai" target="_blank" rel="noopener">Code<span class="ext" aria-hidden="true"></span></a></div>
             </div>
             <div class="row">
               <span class="label">Feb 2026</span>
@@ -859,6 +878,6 @@
       <footer>© 2026 Punjaya Wickramasinghe</footer>
     </main>
 
-    <script src="script.js?v=20261208"></script>
+    <script src="script.js?v=20261209"></script>
   </body>
 </html>

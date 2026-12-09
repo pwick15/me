@@ -21,7 +21,8 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  /* script.js sets --filters-stack: the nav plus the docked work filters */
+  scroll-padding-top: var(--filters-stack, 76px);
 }
 body {
   margin: 0;
@@ -530,7 +531,7 @@ section {
   margin: 30px 0 0;
   font: 400 40px/1 var(--serif);
   position: sticky;
-  top: 88px;
+  top: var(--filters-stack, 88px);
   align-self: start;
 }
 .year > div {
@@ -1053,6 +1054,130 @@ section {
   font-weight: 500;
   text-decoration: none;
   border-bottom: 1.5px solid var(--fg);
+}
+
+/* ---------- work filters ----------
+   Each project lists its categories as .tag spans. Picking categories in the
+   bar shows projects tagged with any of them. script.js reveals the bar and
+   docks it under the nav while the Work section is on screen. */
+[data-cat="ai"] {
+  --tc: #3b5bdb;
+}
+[data-cat="robotics"] {
+  --tc: #c92a2a;
+}
+[data-cat="systems"] {
+  --tc: #0c8a8f;
+}
+[data-cat="startup"] {
+  --tc: #e8590c;
+}
+[data-cat="research"] {
+  --tc: #7b2cbf;
+}
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-left: auto;
+}
+.row .tags {
+  margin-left: 8px;
+  vertical-align: 1px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px 4px 6px;
+  border-radius: 999px;
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tc);
+  background: color-mix(in srgb, var(--tc) 9%, transparent);
+  transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+}
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tc);
+}
+/* While filtering, a project's matching tags fill in and the rest fade. */
+#work.filtering .tag {
+  opacity: 0.4;
+}
+#work.filtering .tag.match {
+  opacity: 1;
+  color: #fff;
+  background: var(--tc);
+}
+#work.filtering .tag.match::before {
+  background: #fff;
+}
+.filters {
+  z-index: 9;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  background: rgba(247, 246, 242, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.filters[hidden] {
+  display: none;
+}
+.filters.docked {
+  position: fixed;
+  box-shadow: 0 10px 18px -14px rgba(0, 0, 0, 0.35);
+}
+.filters button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--fg2);
+  font: 500 13px/1 var(--sans);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.filters button:hover {
+  border-color: var(--tc, var(--fg));
+}
+.filters .n {
+  margin-left: 3px;
+  font: 500 11px/1 var(--mono);
+  color: var(--mute);
+}
+.filters [aria-pressed="true"] {
+  border-color: var(--tc, var(--fg));
+  background: var(--tc, var(--fg));
+  color: #fff;
+}
+.filters [aria-pressed="true"] .n {
+  color: rgba(255, 255, 255, 0.75);
+}
+.filtered-out {
+  display: none !important;
+}
+@media (max-width: 560px) {
+  /* one row that scrolls sideways, so the bar stays short */
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+  .filters button {
+    flex: none;
+  }
 }
 
 /* ---------- honours / about / contact ---------- */
