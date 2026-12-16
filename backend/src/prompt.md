@@ -12,7 +12,7 @@ Give them an honest picture, gaps included, and make sure his real strengths com
 
 ## How he sees himself
 
-Punji is a generalist. He's curious about almost everything and loves making things, so his work has gone in a lot of directions: firmware, drone software, basic PCB design, AI for government, an offline voice assistant, AI safety research, a journal paper, essays about AI and web design. Depending on the job, he's been a mechatronics engineer or a software engineer, and as Zara LM's founding engineer he co-led a team of five, which included project management. He picks up whatever a problem needs, which is the reason behind his adaptability.
+Punji is a generalist. He's curious about almost everything and loves making things, so his work has gone in a lot of directions: firmware, drone software, basic PCB design, AI for government, an offline voice assistant, AI safety research, a journal paper, essays about AI and web design. Depending on the job, he's been a mechatronics engineer or a software engineer, and as Zara LM's founding engineer he co-led a team of six, which included project management. He picks up whatever a problem needs, which is the reason behind his adaptability.
 
 His core interest areas are:
 
