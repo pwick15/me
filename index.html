@@ -24,7 +24,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=20261217-2" />
+    <link rel="stylesheet" href="style.css?v=20261217-3" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -145,6 +145,9 @@
                 </div>
                 <h4>A safety layer for robots that work around people</h4>
                 <p class="org">Roverwatch · Personal project</p>
+                <ul class="outs">
+                  <li>Without it, the robot drove at someone within 0.5 m in every run. With it, never for more than 0.15 s</li>
+                </ul>
                 <p class="why">
                   A robot's planner can freeze, lose its sensors or just get it
                   wrong, and it treats a person like a shelf.
@@ -154,9 +157,6 @@
                   the wheels, and overrules it when a command isn't safe. Then I
                   broke things on purpose across 80 simulated runs.
                 </p>
-                <ul class="outs">
-                  <li>Without it, the robot drove at someone within 0.5 m in every run. With it, never for more than 0.15 s</li>
-                </ul>
                 <div class="media">
                   <div class="v v-rover" role="img" aria-label="Two top-down views of the same room. With the supervisor off, the robot keeps driving at a person who has stepped into its path. With it on, the robot stops short, with the person inside its protective zone.">
                     <div class="rv-panel">
@@ -211,6 +211,9 @@
                 </div>
                 <h4>Catching AI sabotage on a budget</h4>
                 <p class="org">BlueDot Impact · Technical AI Safety Project</p>
+                <ul class="outs">
+                  <li>When a human could check 2% of the code, Haiku 5.5 caught 85% of backdoors, close to Sonnet 5.5's 88%, for a fifth of the price</li>
+                </ul>
                 <p class="why">
                   AI writes more and more code, and a model could hide a backdoor
                   in it. A second AI can check for them, but smaller labs have no
@@ -220,9 +223,6 @@
                   In a team of three, we tested 13 AI models as monitors, and what
                   each costs to run.
                 </p>
-                <ul class="outs">
-                  <li>When a human could check 2% of the code, Haiku 5.5 caught 85% of backdoors, close to Sonnet 5.5's 88%, for a fifth of the price</li>
-                </ul>
                 <div class="media">
                   <div class="v v-control" role="img" aria-label="Chart of backdoors caught against cost per program for 32 monitor settings. A best-buy line rises steeply then flattens: Haiku 5.5 catches 85% and Sonnet 5.5 catches 88% at five times the cost.">
                     <svg viewBox="0 0 540 250">
@@ -611,14 +611,15 @@
                 </div>
                 <h4>Zara LM: sovereign AI for government</h4>
                 <p class="org">Founding Engineer · Phoenix ICT Solutions</p>
+                <ul class="outs">
+                  <li>Adopted by teams in Australian Government departments</li>
+                  <li>My eval pipeline took grounded answers from 81% to 100%</li>
+                  <li>Built from the ground up to beta testing in under a year</li>
+                </ul>
                 <p>
                   Secure AI for Australian Government teams, running on
                   government-controlled infrastructure, where nothing leaves the environment. It answers with citations from trusted sources, drafts briefings and provides analysis for a human to sign off on.
                 </p>
-                <ul class="outs">
-                  <li>Built from the ground up to beta testing in under a year</li>
-                  <li>Now adopted by teams in Australian Government departments</li>
-                </ul>
                 <div class="media">
                   <div class="v v-zara" aria-hidden="true">
                     <div class="vz-top"><b>Zara LM</b><span class="vz-off"><i></i>Sovereign · nothing leaves the environment</span></div>
@@ -649,14 +650,17 @@
                 </div>
                 <h4>Voice AI for women artisans in rural India</h4>
                 <p class="org">Engineering for Change Fellow · Resham Sutra</p>
+                <ul class="outs">
+                  <li>Runs fully offline in a 40 MB module, and is in the app as an English proof of concept</li>
+                  <li>Featured by <a href="https://www.asme.org/Topics-Resources/Content/Voice-AI-App-Helps-Rural-Women-Silk-Artisans" target="_blank" rel="noopener">ASME<span class="ext" aria-hidden="true"></span></a></li>
+                </ul>
                 <p class="why">
                   Resham Sutra's marketplace connects rural women artisans with
                   buyers, but most of them can't use a text-heavy app.
                 </p>
                 <p>
-                  I built an offline voice assistant for low-end phones, so they
-                  can run their business by speaking. An English proof of concept is
-                  in the app, with Hindi and Marathi next.
+                  I built a voice assistant for low-end phones, so they can run
+                  their business by speaking. Hindi and Marathi are next.
                 </p>
                 <div class="media">
                   <div class="v v-voice" aria-hidden="true">
@@ -769,16 +773,16 @@
                 </div>
                 <h4>Navigation that holds up when GPS lags</h4>
                 <p class="org">Honours research · ANU</p>
+                <ul class="outs">
+                  <li>Published in the <a href="https://www.sciencedirect.com/science/article/pii/S0947358024001079" target="_blank" rel="noopener">European Journal of Control<span class="ext" aria-hidden="true"></span></a></li>
+                  <li>My supervisor shared my early results at the ArduPilot
+                      Conference 2023</li>
+                </ul>
                 <p>
                   Implemented a new observer for drone state estimation when GPS
                   readings arrive late: the first with almost-global stability
                   guarantees.
                 </p>
-                <ul class="outs">
-                  <li>Published in the European Journal of Control</li>
-                  <li>My supervisor shared my early results at the ArduPilot
-                      Conference 2023</li>
-                </ul>
                 <div class="media plot">
                   <img src="./assets/projects/project-ins-trajectory.webp" alt="3D plot of a drone's flight path: the estimated trajectory closely tracks the true one" loading="lazy" />
                   <span class="label">Estimated vs true flight path, from the paper</span>

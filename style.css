@@ -637,15 +637,20 @@ section {
   font-size: 15px;
   color: var(--mute);
 }
+/* Outcomes sit straight under the title, so the evidence comes before the story */
 .outs {
   list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
+  width: fit-content;
+  max-width: 38em;
+  margin: 0 0 18px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 8%, transparent);
 }
 .outs li {
   position: relative;
   padding-left: 24px;
-  margin: 5px 0;
+  margin: 4px 0;
   font-weight: 500;
 }
 .outs li::before {
@@ -653,6 +658,13 @@ section {
   position: absolute;
   left: 0;
   color: var(--c);
+}
+.outs a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--c);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
 /* Smaller work from the same job, under the headline project */
 .also {
