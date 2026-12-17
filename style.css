@@ -2215,36 +2215,99 @@ dialog.tm[open]::backdrop {
   opacity: 1;
 }
 
-/* Roverwatch: same chart type as AI control, bars instead of dots */
+/* Roverwatch: the explainer's room, off vs on. Captions are HTML so they don't shrink with the SVG */
 .v-rover {
-  padding: 16px 14px 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 14px;
 }
 .v-rover svg {
   display: block;
   width: 100%;
   height: auto;
 }
-.r-off {
-  fill: var(--v-mute);
-  opacity: 0.45;
+.rv-cap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--v-mute);
 }
-.r-on {
+.rv-cap b {
+  color: #c4420d;
+}
+.rv-cap.on b {
+  color: var(--v-a1);
+}
+.rv-floor {
+  fill: #eef0f2;
+}
+.rv-gridl {
+  fill: none;
+  stroke: rgba(22, 25, 29, 0.06);
+}
+.rv-wall {
+  fill: none;
+  stroke: #3a3f47;
+  stroke-width: 3;
+}
+.rv-shelf {
+  fill: #4a525c;
+}
+.rv-flag {
+  fill: #16191d;
+  stroke: #16191d;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.rv-plan {
+  fill: none;
+  stroke: #7d8590;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.rv-person {
+  fill: #f2b84b;
+  stroke: #9a6b10;
+  stroke-width: 1.5;
+}
+.rv-bot-off {
+  fill: #f47230;
+}
+.rv-bot-on {
   fill: var(--v-a1);
 }
-.js .v-rover g .r-off {
-  transform: scaleX(0);
-  transform-box: fill-box;
-  transform-origin: left;
-  transition: transform 1.2s cubic-bezier(0.6, 0, 0.2, 1) 0.2s;
+.rv-streak {
+  stroke: #f47230;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.6;
 }
-.js .v-rover .r-val {
-  opacity: 0;
-  transition: opacity 0.5s 1.1s;
+.rv-head {
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
-.js .in .v-rover g .r-off {
+.rv-zone {
+  fill: color-mix(in srgb, var(--v-a1) 14%, transparent);
+  stroke: var(--v-a1);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.js .v-rover .rv-move {
+  transform: translate(-44px, 25px);
+  transition: transform 1.4s cubic-bezier(0.3, 0, 0.2, 1) 0.2s;
+}
+.js .in .v-rover .rv-move {
   transform: none;
 }
-.js .in .v-rover .r-val {
+.js .v-rover .rv-late {
+  opacity: 0;
+  transition: opacity 0.4s 1.5s;
+}
+.js .in .v-rover .rv-late {
   opacity: 1;
 }
 
@@ -2807,11 +2870,11 @@ dialog.tm[open]::backdrop {
   .js .v-control .c-tag,
   .js .v-control .c-dim,
   .js .v-control .c-note,
-  .js .v-rover .r-val {
+  .js .v-rover .rv-late {
     transition: none;
     opacity: 1;
   }
-  .js .v-rover g .r-off {
+  .js .v-rover .rv-move {
     transition: none;
     transform: none;
   }
