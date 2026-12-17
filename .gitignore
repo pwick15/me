@@ -36,3 +36,7 @@ prototypes/
 
 # Resume source, drafts and notes (only the public PDF in assets/documents is published)
 resume/
+
+# Private job-hunt notes (salary, personal reasons)
+job-hunt.md
+upskilling.md
