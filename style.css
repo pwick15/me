@@ -740,6 +740,20 @@ section {
 .elinks a:hover {
   color: var(--c);
 }
+/* Links lead each entry, straight under the title: the main one is a button */
+.elinks.lead {
+  align-items: center;
+  margin: 0 0 18px;
+}
+.elinks a.hub-btn {
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: 0;
+  font-size: 14px;
+}
+.elinks a.hub-btn:hover {
+  color: var(--bg);
+}
 
 /* entry with a portrait beside it. The last 1fr row soaks up the photo's
    extra height, so the text rows don't stretch apart. */
