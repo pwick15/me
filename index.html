@@ -24,7 +24,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=20261209-2" />
+    <link rel="stylesheet" href="style.css?v=20261217" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -61,7 +61,8 @@
             <a class="proof" href="#awards" style="--c: #c92a2a" data-tip="Finalist, Australian AI Awards 2024">drone mid-flight</a>,
             on <a class="proof" href="#zara" style="--c: #d9531e" data-tip="Zara LM · used by Australian Government teams">government systems where no document ever leaves the premises</a>,
             or on <a class="proof" href="#voice-ai" style="--c: #0c8a8f" data-tip="Engineering for Change Fellow · featured by ASME">cheap phones with unreliable internet</a>.
-            Now I want to help build the next generation of safe robots. I'm also worried about where AI is heading, so I do
+            Now I want to help build the next generation of
+            <a class="proof" href="#roverwatch" style="--c: #1c6dd0" data-tip="A safety supervisor, tested across 80 simulated runs">safe robots</a>. I'm also worried about where AI is heading, so I do
             <a class="proof" href="#ai-control" style="--c: #3b5bdb" data-tip="Tested 13 AI monitors on 500 coding problems">safety research</a>
             and <a class="proof" href="#writing" style="--c: #1f6b52" data-tip="The Pivot's Archive on Substack">write about it</a>
             for people who don't work in AI.
@@ -135,6 +136,79 @@
           <div class="year">
             <h3>2026</h3>
             <div>
+              <!-- Roverwatch: medians from the roverwatch repo's docs/results.md -->
+              <article class="entry" id="roverwatch" style="--c: #1c6dd0">
+                <div class="meta label">
+                  <span class="kind">Robotics</span>
+                  <span>Dec 2026</span>
+                  <span class="tags"><span class="tag" data-cat="robotics">Robotics</span><span class="tag" data-cat="systems">Systems</span></span>
+                </div>
+                <h4>A safety layer for robots that work around people</h4>
+                <p class="org">Roverwatch · Personal project</p>
+                <p class="why">
+                  A mobile robot's planner is big and complicated. It can freeze,
+                  lose its laser scanner or simply get it wrong, and it treats a
+                  person the same as a shelf. I wanted a small, simple layer
+                  between the planner and the wheels that can overrule it.
+                </p>
+                <p>
+                  I wrote that layer in C++ for a ROS 2 robot. It checks every
+                  command from the Nav2 planner against nine safety rules, and
+                  overrides any that would break one. Then I broke things on
+                  purpose across 80 simulated runs among people, and scored every
+                  run against the simulator's ground truth rather than what the
+                  robot believed.
+                </p>
+                <ul class="outs">
+                  <li>With the supervisor on, no run spent more than 0.15 s driving at someone closer than 0.5 m, even when the planner drove at people at twice the speed limit</li>
+                  <li>Without it, plain Nav2 did that in every run, even with nothing broken</li>
+                </ul>
+                <div class="media">
+                  <div class="v v-rover" role="img" aria-label="Bar chart of the median time per 90-second run that the robot spent driving at someone closer than 0.5 m. With the supervisor off: 4.1 s with no fault, 30.4 s with a rogue planner, 2.9 s when the planner freezes and 3.4 s when the LiDAR drops out. With it on: 0.0 s in all four.">
+                    <svg viewBox="0 0 540 266">
+                      <text x="0" y="18" class="c-lab">Seconds driving at someone within 0.5 m (median run)</text>
+                      <line x1="170" y1="38" x2="170" y2="234" class="c-axis" />
+                      <g transform="translate(0 44)">
+                        <text x="0" y="20" class="c-lab">No fault</text>
+                        <rect x="170" y="0" width="41" height="14" class="r-off" />
+                        <text x="219" y="11" class="c-note r-val">4.1 s</text>
+                        <rect x="170" y="18" width="3" height="14" class="r-on" />
+                        <text x="181" y="29" class="c-tag r-val">0.0 s</text>
+                      </g>
+                      <g transform="translate(0 94)">
+                        <text x="0" y="20" class="c-lab">Rogue planner</text>
+                        <rect x="170" y="0" width="304" height="14" class="r-off" />
+                        <text x="482" y="11" class="c-note r-val">30.4 s</text>
+                        <rect x="170" y="18" width="3" height="14" class="r-on" />
+                        <text x="181" y="29" class="c-tag r-val">0.0 s</text>
+                      </g>
+                      <g transform="translate(0 144)">
+                        <text x="0" y="20" class="c-lab">Planner freezes</text>
+                        <rect x="170" y="0" width="29" height="14" class="r-off" />
+                        <text x="207" y="11" class="c-note r-val">2.9 s</text>
+                        <rect x="170" y="18" width="3" height="14" class="r-on" />
+                        <text x="181" y="29" class="c-tag r-val">0.0 s</text>
+                      </g>
+                      <g transform="translate(0 194)">
+                        <text x="0" y="20" class="c-lab">LiDAR drops out</text>
+                        <rect x="170" y="0" width="34" height="14" class="r-off" />
+                        <text x="212" y="11" class="c-note r-val">3.4 s</text>
+                        <rect x="170" y="18" width="3" height="14" class="r-on" />
+                        <text x="181" y="29" class="c-tag r-val">0.0 s</text>
+                      </g>
+                      <rect x="170" y="252" width="14" height="10" class="r-off" />
+                      <text x="190" y="262" class="c-note">Supervisor off</text>
+                      <rect x="310" y="252" width="14" height="10" class="r-on" />
+                      <text x="330" y="262" class="c-note">Supervisor on</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="elinks">
+                  <a href="https://roverwatch.punjaya.com" target="_blank" rel="noopener">Interactive explainer<span class="ext" aria-hidden="true"></span></a>
+                  <a href="https://github.com/pwick15/roverwatch" target="_blank" rel="noopener">Code<span class="ext" aria-hidden="true"></span></a>
+                </div>
+              </article>
+
               <!-- AI control -->
               <article class="entry" id="ai-control" style="--c: #3b5bdb">
                 <div class="meta label">
@@ -803,6 +877,7 @@
                   <li><a href="#geodrones" style="--c: #c92a2a">Firmware engineering</a></li>
                   <li><a href="#geodrones" style="--c: #c92a2a">Drone software</a></li>
                   <li><a href="#geodrones" style="--c: #c92a2a">Basic PCB design</a></li>
+                  <li><a href="#roverwatch" style="--c: #1c6dd0">Robot safety software</a></li>
                   <li><a href="#zara" style="--c: #d9531e">AI for government</a></li>
                   <li><a href="#zara" style="--c: #d9531e">Team and project management</a></li>
                   <li><a href="#voice-ai" style="--c: #0c8a8f">A voice assistant for rural artisans</a></li>
