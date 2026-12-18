@@ -17,7 +17,7 @@ const ai = new GoogleGenAI({
 });
 
 const FALLBACK =
-  "Sorry, I couldn't put an answer together for that. Try rephrasing it, or email Punji at punjayawick@gmail.com.";
+  "Sorry, I couldn't put an answer together for that. Try rephrasing it, or email Punji at hello@punjaya.com.";
 
 /**
  * @param {string} message  the visitor's question, already validated

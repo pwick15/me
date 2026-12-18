@@ -7,7 +7,7 @@ const { getSiteText } = require("./services/siteContext");
 
 const app = express();
 const L = config.limits;
-const EMAIL = "punjayawick@gmail.com";
+const EMAIL = "hello@punjaya.com";
 
 // Cloud Run puts exactly one proxy in front, so req.ip is the real visitor
 app.set("trust proxy", 1);
