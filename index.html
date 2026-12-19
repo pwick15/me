@@ -62,7 +62,7 @@
             on <a class="proof" href="#zara" style="--c: #d9531e" data-tip="Zara LM · used by Australian Government teams">government systems where no document ever leaves the premises</a>,
             or on <a class="proof" href="#voice-ai" style="--c: #0c8a8f" data-tip="Engineering for Change Fellow · featured by ASME">cheap phones with unreliable internet</a>.
             Now I want to help build the next generation of
-            <a class="proof" href="#roverwatch" style="--c: #1c6dd0" data-tip="A safety supervisor, tested across 80 simulated runs">safe robots</a>. I'm also worried about where AI is heading, so I do
+            <a class="proof" href="#roverwatch" style="--c: #1c6dd0" data-tip="Stops a robot driving at people when its planner or sensors fail">safe robots</a>. I'm also worried about where AI is heading, so I do
             <a class="proof" href="#ai-control" style="--c: #3b5bdb" data-tip="Tested 13 AI monitors on 500 coding problems">safety research</a>
             and <a class="proof" href="#writing" style="--c: #1f6b52" data-tip="The Pivot's Archive on Substack">write about it</a>
             for people who don't work in AI.
@@ -153,13 +153,17 @@
                   <li>Without it, the robot drove at someone within 0.5 m in every run. With it, never for more than 0.15 s</li>
                 </ul>
                 <p class="why">
-                  A robot's planner can freeze, lose its sensors or just get it
-                  wrong, and it treats a person like a shelf.
+                  Standard robot navigation software can't tell a person from a box,
+                  so it drives as close to people as to anything else. And if the
+                  planner glitches or a sensor fails, nothing double-checks it.
                 </p>
                 <p>
-                  So I built a small C++ layer that sits between the planner and
-                  the wheels, and overrules it when a command isn't safe. Then I
-                  broke things on purpose across 80 simulated runs.
+                  I wrote a separate safety check in C++ that every drive command
+                  must pass before it reaches the wheels. It slows the robot near
+                  people and stops it if someone gets too close, or if the
+                  planner freezes or the LiDAR cuts out. To test it, I ran the robot
+                  in simulation with and without the check, including runs where I
+                  made the planner drive straight at people.
                 </p>
                 <div class="media">
                   <div class="v v-rover" role="img" aria-label="Two top-down views of the same room. With the supervisor off, the robot keeps driving at a person who has stepped into its path. With it on, the robot stops short, with the person inside its protective zone.">
