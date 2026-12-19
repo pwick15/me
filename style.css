@@ -220,6 +220,67 @@ img {
 .links a:hover {
   text-decoration-color: var(--fg);
 }
+
+/* CV picker: the CV link opens a choice of tailored CVs */
+.cv-pick {
+  position: relative;
+}
+.cv-pick summary {
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline;
+  text-decoration-color: #c9c5bb;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.cv-pick summary::-webkit-details-marker {
+  display: none;
+}
+.cv-pick summary::after {
+  content: "▾";
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 11px;
+  text-decoration: none;
+  color: var(--mute);
+}
+.cv-pick summary:hover,
+.cv-pick[open] summary {
+  text-decoration-color: var(--fg);
+}
+.cv-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 10px);
+  left: -10px;
+  min-width: 260px;
+  padding: 10px 6px 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+}
+.cv-menu .label {
+  margin: 0 10px 6px;
+}
+.links .cv-menu a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.links .cv-menu a:hover,
+.links .cv-menu a:focus-visible {
+  background: var(--line);
+}
+/* script.js marks the CV that matches the work filters in the address */
+.cv-menu a.match::after {
+  content: "matches your filter";
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--mute);
+}
 .hero-photo {
   margin: 0;
 }

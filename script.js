@@ -4,6 +4,7 @@
    3. Tools: expand an app's details under its row
    4. Ask AI: rotating example questions + chat with the portfolio chatbot
    5. Tool map: load toolmap.js on first use and open it
+   6. CV picker: close it when done, and mark the CV that fits the work filters
 */
 
 const CONFIG = {
@@ -490,4 +491,35 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   window.addEventListener("scroll", dock, { passive: true });
   window.addEventListener("resize", dock);
+});
+
+// ==========================================
+// 6. CV PICKER
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const pick = document.querySelector(".cv-pick");
+  if (!pick) return;
+  const close = () => pick.removeAttribute("open");
+
+  pick.addEventListener("toggle", () => {
+    if (!pick.open) return;
+    // Read on open: the work filters keep ?for= up to date as visitors use them.
+    const wanted = (new URL(location.href).searchParams.get("for") || "").split(",").filter(Boolean);
+    const links = [...pick.querySelectorAll("a[data-for]")];
+    const fits = links.filter((a) => a.dataset.for.split(" ").some((c) => wanted.includes(c)));
+    // Only a single clear match is worth pointing out.
+    links.forEach((a) => a.classList.toggle("match", fits.length === 1 && a === fits[0]));
+  });
+  pick.addEventListener("click", (e) => {
+    if (e.target.closest(".cv-menu a")) close();
+  });
+  document.addEventListener("click", (e) => {
+    if (pick.open && !pick.contains(e.target)) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && pick.open) {
+      close();
+      pick.querySelector("summary").focus();
+    }
+  });
 });

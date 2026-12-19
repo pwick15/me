@@ -24,7 +24,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=20261217-4" />
+    <link rel="stylesheet" href="style.css?v=20261219" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -73,7 +73,16 @@
             <a href="https://github.com/pwick15" target="_blank" rel="noopener">GitHub</a>
             <a href="https://blog.punjaya.com">Blog</a>
             <a href="https://thepivotsarchive.substack.com" target="_blank" rel="noopener">Substack</a>
-            <a href="./assets/documents/doc-resume.pdf" target="_blank" rel="noopener">CV</a>
+            <!-- One tailored CV per kind of role; data-for lists the work filters each matches -->
+            <details class="cv-pick">
+              <summary>CV</summary>
+              <div class="cv-menu">
+                <p class="label">Which kind of role?</p>
+                <a href="./assets/documents/doc-resume.pdf" data-for="robotics" target="_blank" rel="noopener">Robotics &amp; embedded</a>
+                <a href="./assets/documents/doc-resume-ai.pdf" data-for="ai systems startup" target="_blank" rel="noopener">AI &amp; software</a>
+                <a href="./assets/documents/doc-resume-safety.pdf" data-for="research" target="_blank" rel="noopener">AI safety</a>
+              </div>
+            </details>
           </div>
 
           <form class="ask" id="ask-form" autocomplete="off">
@@ -951,6 +960,6 @@
       <footer>© 2026 Punjaya Wickramasinghe</footer>
     </main>
 
-    <script src="script.js?v=20261209"></script>
+    <script src="script.js?v=20261219"></script>
   </body>
 </html>
