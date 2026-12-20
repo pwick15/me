@@ -40,7 +40,7 @@
 
 ## Work Experience
 
-On punjaya.com, each project in the Work section is tagged by type, and visitors can filter by one or more: AI systems, Robotics & embedded, System design, Startups & products (startup or new-product work: Geodrones, Zara LM, Pivotr Studio and his free web tools), and Research & writing. A link like punjaya.com/?for=robotics opens the page already filtered.
+On punjaya.com, each project in the Work section is tagged by type, and visitors can filter by one or more: AI systems, Robotics & embedded, System design, Startups & independent work (the startups Geodrones and Zara LM, tagged Startup; and his own Pivotr Studio and free web tools, tagged Independent: a freelance brand and personal projects, not startups), and Research & writing. A link like punjaya.com/?for=robotics opens the page already filtered.
 
 ### Founding Engineer, Zara LM
 
