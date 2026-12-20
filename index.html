@@ -24,7 +24,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=20261219" />
+    <link rel="stylesheet" href="style.css?v=20261220-3" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -150,19 +150,11 @@
               <!-- Roverwatch: the two panels mirror the explainer's opening scene -->
               <article class="entry" id="roverwatch" style="--c: #1c6dd0">
                 <div class="meta label">
-                  <span class="kind">Robotics</span>
                   <span>Dec 2026</span>
                   <span class="tags"><span class="tag" data-cat="robotics">Robotics</span><span class="tag" data-cat="systems">Systems</span></span>
                 </div>
                 <h4>A safety layer for robots that work around people</h4>
                 <p class="org">Roverwatch · Personal project</p>
-                <div class="elinks lead">
-                  <a class="hub-btn" href="https://roverwatch.punjaya.com" target="_blank" rel="noopener">Try the interactive explainer<span class="ext" aria-hidden="true"></span></a>
-                  <a href="https://github.com/pwick15/roverwatch" target="_blank" rel="noopener">Code<span class="ext" aria-hidden="true"></span></a>
-                </div>
-                <ul class="outs">
-                  <li>Without it, the robot drove at someone within 0.5 m in every run. With it, never for more than 0.15 s</li>
-                </ul>
                 <p class="why">
                   Standard robot navigation software can't tell a person from a box,
                   so it drives as close to people as to anything else. And if the
@@ -176,6 +168,13 @@
                   in simulation with and without the check, including runs where I
                   made the planner drive straight at people.
                 </p>
+                <ul class="outs">
+                  <li>Without it, the robot drove at someone within 0.5 m in every run. With it, never for more than 0.15 s</li>
+                </ul>
+                <div class="elinks">
+                  <a class="hub-btn" href="https://roverwatch.punjaya.com" target="_blank" rel="noopener">Try the interactive explainer<span class="ext" aria-hidden="true"></span></a>
+                  <a href="https://github.com/pwick15/roverwatch" target="_blank" rel="noopener">Code<span class="ext" aria-hidden="true"></span></a>
+                </div>
                 <div class="media">
                   <div class="v v-rover" role="img" aria-label="Two top-down views of the same room. With the supervisor off, the robot keeps driving at a person who has stepped into its path. With it on, the robot stops short, with the person inside its protective zone.">
                     <div class="rv-panel">
@@ -220,19 +219,11 @@
               <!-- AI control -->
               <article class="entry" id="ai-control" style="--c: #3b5bdb">
                 <div class="meta label">
-                  <span class="kind">AI safety research</span>
                   <span>Oct – Nov 2026</span>
                   <span class="tags"><span class="tag" data-cat="ai">AI</span><span class="tag" data-cat="research">Research</span></span>
                 </div>
                 <h4>Catching AI sabotage on a budget</h4>
                 <p class="org">BlueDot Impact · Technical AI Safety Project</p>
-                <div class="elinks lead">
-                  <a class="hub-btn" href="https://taisp-control-budgets.pages.dev/" target="_blank" rel="noopener">Read the project page<span class="ext" aria-hidden="true"></span></a>
-                  <a href="https://github.com/pwick15/taisp-control-budgets/" target="_blank" rel="noopener">Code<span class="ext" aria-hidden="true"></span></a>
-                </div>
-                <ul class="outs">
-                  <li>When a human could check 2% of the code, Haiku 5.5 caught 85% of backdoors, close to Sonnet 5.5's 88%, for a fifth of the price</li>
-                </ul>
                 <p class="why">
                   AI writes more and more code, and a model could hide a backdoor
                   in it. A second AI can check for them, but smaller labs have no
@@ -242,6 +233,13 @@
                   In a team of three, we tested 13 AI models as monitors, and what
                   each costs to run.
                 </p>
+                <ul class="outs">
+                  <li>When a human could check 2% of the code, Haiku 5.5 caught 85% of backdoors, close to Sonnet 5.5's 88%, for a fifth of the price</li>
+                </ul>
+                <div class="elinks">
+                  <a class="hub-btn" href="https://taisp-control-budgets.pages.dev/" target="_blank" rel="noopener">Read the project page<span class="ext" aria-hidden="true"></span></a>
+                  <a href="https://github.com/pwick15/taisp-control-budgets/" target="_blank" rel="noopener">Code<span class="ext" aria-hidden="true"></span></a>
+                </div>
                 <div class="media">
                   <div class="v v-control" role="img" aria-label="Chart of backdoors caught against cost per program for 32 monitor settings. A best-buy line rises steeply then flattens: Haiku 5.5 catches 85% and Sonnet 5.5 catches 88% at five times the cost.">
                     <svg viewBox="0 0 540 250">
@@ -295,15 +293,11 @@
               <!-- Writing -->
               <article class="entry" id="writing" style="--c: #1f6b52">
                 <div class="meta label">
-                  <span class="kind">Writing</span>
                   <span class="live">Live</span>
                   <span class="tags"><span class="tag" data-cat="research">Research</span></span>
                 </div>
                 <h4>Explaining AI to people who don't work in it</h4>
                 <p class="org">The Pivot's Archive · Substack</p>
-                <div class="elinks lead">
-                  <a class="hub-btn" href="https://blog.punjaya.com" target="_blank" rel="noopener">Read the essays<span class="ext" aria-hidden="true"></span></a>
-                </div>
                 <p class="why">
                     Most people will live with AI's consequences without ever
                     reading a research paper. I write for them, with a focus on simple,
@@ -311,6 +305,9 @@
                     what is undoubtedly the most transformative technology in human history.
                 </p>
                 <p>Every essay also gets an interactive version you can scroll through.</p>
+                <div class="elinks">
+                  <a class="hub-btn" href="https://blog.punjaya.com" target="_blank" rel="noopener">Read the essays<span class="ext" aria-hidden="true"></span></a>
+                </div>
                 <div class="media bare">
                   <div class="v v-paper">
                     <div class="vp-card" style="--r: -1.6deg">
@@ -336,22 +333,18 @@
                   </div>
                 </div>
                 <div class="elinks">
-                  <a href="https://thepivotsarchive.substack.com" target="_blank" rel="noopener">Subscribe<span class="ext" aria-hidden="true"></span></a>
+                  <a class="hub-btn" href="https://thepivotsarchive.substack.com" target="_blank" rel="noopener">Subscribe<span class="ext" aria-hidden="true"></span></a>
                 </div>
               </article>
 
               <!-- Pivotr -->
               <article class="entry" id="pivotr" style="--c: #e8590c">
                 <div class="meta label">
-                  <span class="kind">Business</span>
                   <span class="live">Live</span>
                   <span class="tags"><span class="tag" data-cat="startup">Startup</span></span>
                 </div>
                 <h4>Pivotr Studio</h4>
                 <p class="org">My web studio for small businesses</p>
-                <div class="elinks lead">
-                  <a class="hub-btn" href="https://pivotr.studio" target="_blank" rel="noopener">Visit pivotr.studio<span class="ext" aria-hidden="true"></span></a>
-                </div>
                 <p class="why">
                   Building software keeps getting cheaper, so a local business
                   shouldn't need an agency budget to get a good website.
@@ -360,6 +353,9 @@
                   Clean, fast websites with no ongoing fees, and one free build
                   every month for a non-profit.
                 </p>
+                <div class="elinks">
+                  <a class="hub-btn" href="https://pivotr.studio" target="_blank" rel="noopener">Visit pivotr.studio<span class="ext" aria-hidden="true"></span></a>
+                </div>
                 <div class="media">
                   <div class="v v-studio" aria-hidden="true">
                     <div class="vs-bar"><i></i><i></i><i></i><span>pivotr.studio</span></div>
@@ -378,19 +374,18 @@
               <!-- Tools I built: each tile opens its detail panel below its row (script.js, section 3) -->
               <article class="entry" style="--c: #1f6b52">
                 <div class="meta label">
-                  <span class="kind">Software</span>
                   <span class="live">Live</span>
                   <span class="tags"><span class="tag" data-cat="startup">Startup</span></span>
                 </div>
                 <h4>Tools I couldn't find, so I built them</h4>
                 <p class="org">The alternatives were paid, or didn't exist</p>
-                <div class="elinks lead">
-                  <a class="hub-btn" href="https://tools.punjaya.com" target="_blank" rel="noopener">Open the tools hub<span class="ext" aria-hidden="true"></span></a>
-                </div>
                 <p>
                   All of them are free and private by default. Where it can, your
                   data stays in your browser, and there's no account to make.
                 </p>
+                <div class="elinks">
+                  <a class="hub-btn" href="https://tools.punjaya.com" target="_blank" rel="noopener">Open the tools hub<span class="ext" aria-hidden="true"></span></a>
+                </div>
 
                 <div class="tools">
                   <!-- Composure -->
@@ -624,24 +619,23 @@
               <!-- Zara LM -->
               <article class="entry" id="zara" style="--c: #d9531e">
                 <div class="meta label">
-                  <span class="kind">Work</span>
                   <span>2025 – 2026</span>
                   <span class="tags"><span class="tag" data-cat="ai">AI</span><span class="tag" data-cat="systems">Systems</span><span class="tag" data-cat="startup">Startup</span></span>
                 </div>
                 <h4>Zara LM: sovereign AI for government</h4>
                 <p class="org">Founding Engineer · Phoenix ICT Solutions</p>
-                <div class="elinks lead">
-                  <a class="hub-btn" href="https://phoenixictsolutions.com/zara-lm.html" target="_blank" rel="noopener">See Zara LM<span class="ext" aria-hidden="true"></span></a>
-                </div>
+                <p>
+                  Secure AI for Australian Government teams, running on
+                  government-controlled infrastructure, where nothing leaves the environment. It answers with citations from trusted sources, drafts briefings and provides analysis for a human to sign off on.
+                </p>
                 <ul class="outs">
                   <li>Adopted by teams in Australian Government departments</li>
                   <li>My eval pipeline took grounded answers from 81% to 100%</li>
                   <li>Built from the ground up to beta testing in under a year</li>
                 </ul>
-                <p>
-                  Secure AI for Australian Government teams, running on
-                  government-controlled infrastructure, where nothing leaves the environment. It answers with citations from trusted sources, drafts briefings and provides analysis for a human to sign off on.
-                </p>
+                <div class="elinks">
+                  <a class="hub-btn" href="https://phoenixictsolutions.com/zara-lm.html" target="_blank" rel="noopener">See Zara LM<span class="ext" aria-hidden="true"></span></a>
+                </div>
                 <div class="media">
                   <div class="v v-zara" aria-hidden="true">
                     <div class="vz-top"><b>Zara LM</b><span class="vz-off"><i></i>Sovereign · nothing leaves the environment</span></div>
@@ -664,18 +658,11 @@
               <!-- Voice AI -->
               <article class="entry" id="voice-ai" style="--c: #0c8a8f">
                 <div class="meta label">
-                  <span class="kind">Fellowship</span>
+                  <span>May – Sep 2025</span>
                   <span class="tags"><span class="tag" data-cat="ai">AI</span><span class="tag" data-cat="systems">Systems</span></span>
                 </div>
                 <h4>Voice AI for women artisans in rural India</h4>
                 <p class="org">Engineering for Change Fellow · Resham Sutra</p>
-                <div class="elinks lead">
-                  <a class="hub-btn" href="https://www.asme.org/Topics-Resources/Content/Voice-AI-App-Helps-Rural-Women-Silk-Artisans" target="_blank" rel="noopener">Read the ASME article<span class="ext" aria-hidden="true"></span></a>
-                  <a href="https://www.engineeringforchange.org/projects/voice-recognition-feature-for-rural-textile-producers" target="_blank" rel="noopener">Project page<span class="ext" aria-hidden="true"></span></a>
-                </div>
-                <ul class="outs">
-                  <li>Runs fully offline in a 40 MB module, and is in the app as an English proof of concept</li>
-                </ul>
                 <p class="why">
                   Resham Sutra's marketplace connects rural women artisans with
                   buyers, but most of them can't use a text-heavy app.
@@ -684,6 +671,13 @@
                   I built a voice assistant for low-end phones, so they can run
                   their business by speaking. Hindi and Marathi are next.
                 </p>
+                <ul class="outs">
+                  <li>Runs fully offline in a 40 MB module, and is in the app as an English proof of concept</li>
+                </ul>
+                <div class="elinks">
+                  <a class="hub-btn" href="https://www.asme.org/Topics-Resources/Content/Voice-AI-App-Helps-Rural-Women-Silk-Artisans" target="_blank" rel="noopener">Read the ASME article<span class="ext" aria-hidden="true"></span></a>
+                  <a href="https://www.engineeringforchange.org/projects/voice-recognition-feature-for-rural-textile-producers" target="_blank" rel="noopener">Project page<span class="ext" aria-hidden="true"></span></a>
+                </div>
                 <div class="media">
                   <div class="v v-voice" aria-hidden="true">
                     <div class="vv-phone">
@@ -713,22 +707,22 @@
               <!-- AI Awards -->
               <article class="entry port" id="awards" style="--c: #c92a2a">
                 <div class="meta label">
-                  <span class="kind">Recognition</span>
+                  <span>2024</span>
                   <span class="tags"><span class="tag" data-cat="robotics">Robotics</span><span class="tag" data-cat="ai">AI</span></span>
                 </div>
                 <h4>Finalist, Australian AI Awards</h4>
                 <p class="org">AI Innovator in Defence and National Security</p>
-                <div class="elinks lead">
-                  <a class="hub-btn" href="https://australianaiawards.com.au/winners/2024-winners-and-finalists" target="_blank" rel="noopener">See the finalists<span class="ext" aria-hidden="true"></span></a>
-                </div>
                 <img src="./assets/images/img-awards.webp" alt="Punji in a suit at the Australian AI Awards" loading="lazy" width="480" height="640" />
                 <p>Named a national finalist for the secure in-flight mission swapping I built at Geodrones.</p>
+                <div class="elinks">
+                  <a class="hub-btn" href="https://australianaiawards.com.au/winners/2024-winners-and-finalists" target="_blank" rel="noopener">See the finalists<span class="ext" aria-hidden="true"></span></a>
+                </div>
               </article>
 
               <!-- Change detection -->
               <article class="entry" id="geodrones" style="--c: #c92a2a">
                 <div class="meta label">
-                  <span class="kind">Work</span>
+                  <span>Nov 2023 – Dec 2024</span>
                   <span class="tags"><span class="tag" data-cat="ai">AI</span><span class="tag" data-cat="robotics">Robotics</span><span class="tag" data-cat="systems">Systems</span><span class="tag" data-cat="startup">Startup</span></span>
                 </div>
                 <h4>AI Change Detection Platform</h4>
@@ -767,15 +761,15 @@
                     </svg>
                   </div>
                 </div>
-                <div class="also">
-                  <span class="label">Also at Geodrones</span>
+                <details class="deep">
+                  <summary>More from Geodrones</summary>
                   <ul>
                     <li>Built secure in-flight mission swapping (AI Awards finalist entry) and demoed it to industry leaders at October Sky 2024</li>
                     <li>Wrote the STM32 firmware that configured the battery charger in our battery management system</li>
                     <li>Designed a basic PCB in Altium</li>
                     <li>Tuned and integrated an open-source visual-inertial estimator into AirSim, the first step towards Geodrones flying without GPS</li>
                   </ul>
-                </div>
+                </details>
               </article>
             </div>
           </div>
@@ -786,25 +780,25 @@
             <div>
               <article class="entry" id="navigation" style="--c: #7b2cbf">
                 <div class="meta label">
-                  <span class="kind">Research</span>
+                  <span>2023</span>
                   <span class="tags"><span class="tag" data-cat="robotics">Robotics</span><span class="tag" data-cat="research">Research</span></span>
                 </div>
                 <h4>Navigation that holds up when GPS lags</h4>
                 <p class="org">Honours research · ANU</p>
-                <div class="elinks lead">
-                  <a class="hub-btn" href="https://www.sciencedirect.com/science/article/pii/S0947358024001079" target="_blank" rel="noopener">Read the paper<span class="ext" aria-hidden="true"></span></a>
-                  <a href="./assets/documents/doc-paper-cins-thesis.pdf" target="_blank" rel="noopener">Thesis<span class="ext" aria-hidden="true"></span></a>
-                </div>
-                <ul class="outs">
-                  <li>Published in the European Journal of Control</li>
-                  <li>My supervisor shared my early results at the ArduPilot
-                      Conference 2023</li>
-                </ul>
                 <p>
                   Implemented a new observer for drone state estimation when GPS
                   readings arrive late: the first with almost-global stability
                   guarantees.
                 </p>
+                <ul class="outs">
+                  <li>Published in the European Journal of Control</li>
+                  <li>My supervisor shared my early results at the ArduPilot
+                      Conference 2023</li>
+                </ul>
+                <div class="elinks">
+                  <a class="hub-btn" href="https://www.sciencedirect.com/science/article/pii/S0947358024001079" target="_blank" rel="noopener">Read the paper<span class="ext" aria-hidden="true"></span></a>
+                  <a href="./assets/documents/doc-paper-cins-thesis.pdf" target="_blank" rel="noopener">Thesis<span class="ext" aria-hidden="true"></span></a>
+                </div>
                 <div class="media plot">
                   <img src="./assets/projects/project-ins-trajectory.webp" alt="3D plot of a drone's flight path: the estimated trajectory closely tracks the true one" loading="lazy" />
                   <span class="label">Estimated vs true flight path, from the paper</span>

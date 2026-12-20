@@ -698,15 +698,12 @@ section {
   font-size: 15px;
   color: var(--mute);
 }
-/* Outcomes sit straight under the title, so the evidence comes before the story */
+/* Outcomes follow the story, so readers get the context before the numbers */
 .outs {
   list-style: none;
-  width: fit-content;
   max-width: 38em;
-  margin: 0 0 18px;
-  padding: 10px 16px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--c) 8%, transparent);
+  margin: 4px 0 0;
+  padding: 0;
 }
 .outs li {
   position: relative;
@@ -727,41 +724,8 @@ section {
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
-/* Smaller work from the same job, under the headline project */
-.also {
-  margin: 24px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-.also ul {
-  max-width: 38em;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.also li {
-  position: relative;
-  margin: 6px 0;
-  padding-left: 18px;
-  font-size: 16px;
-  color: var(--fg2);
-}
-.also li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 0.62em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--c);
-  opacity: 0.6;
-}
 .media {
-  margin: 22px 0 0;
-  padding: 20px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--t, var(--c)) 9%, var(--bg));
+  margin: 24px 0 0;
 }
 .media.bare {
   padding: 0;
@@ -801,11 +765,7 @@ section {
 .elinks a:hover {
   color: var(--c);
 }
-/* Links lead each entry, straight under the title: the main one is a button */
-.elinks.lead {
-  align-items: center;
-  margin: 0 0 18px;
-}
+/* The main link closes the entry as a button: the next step once they've read it */
 .elinks a.hub-btn {
   margin: 0;
   padding: 10px 16px;
@@ -814,6 +774,47 @@ section {
 }
 .elinks a.hub-btn:hover {
   color: var(--bg);
+}
+.elinks {
+  align-items: center;
+}
+
+/* Extra detail for entries with nothing to link out to */
+.deep {
+  margin-top: 20px;
+}
+.deep summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+.deep summary::-webkit-details-marker {
+  display: none;
+}
+.deep summary::before {
+  content: "+";
+  width: 1em;
+  color: var(--c);
+  font-weight: 600;
+}
+.deep[open] summary::before {
+  content: "−";
+}
+.deep summary:hover {
+  color: var(--c);
+}
+.deep ul {
+  max-width: 38em;
+  margin: 10px 0 0;
+  padding: 0 0 0 24px;
+  color: var(--fg2);
+}
+.deep li {
+  margin: 6px 0;
 }
 
 /* entry with a portrait beside it. The last 1fr row soaks up the photo's
@@ -1166,7 +1167,6 @@ section {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-left: auto;
 }
 .row .tags {
   margin-left: 8px;
@@ -1182,7 +1182,6 @@ section {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--tc);
-  background: color-mix(in srgb, var(--tc) 9%, transparent);
   transition: opacity 0.2s, background-color 0.2s, color 0.2s;
 }
 .tag::before {
@@ -2898,9 +2897,6 @@ dialog.tm[open]::backdrop {
   .entry h4,
   .pause h4 {
     font-size: 22px;
-  }
-  .media {
-    padding: 12px;
   }
   .entry.port {
     grid-template-columns: 1fr 110px;
