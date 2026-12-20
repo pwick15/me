@@ -53,7 +53,7 @@ On punjaya.com, each project in the Work section is tagged by type, and visitors
 * Did system design: architected the move to ReAct agents, and led the RAG pipeline's migration from LangChain to a graph-based data flow in LangGraph.
 * Took the frontend from first wireframes to a polished interactive app (Figma, Flutter).
 * Refactored, unit tested and improved the UX to keep the platform stable and maintainable as it grew.
-* **Tech Stack:** LangChain, LangGraph, LangSmith, Ollama, AWS Bedrock (one of Zara LM's inference backends, alongside Ollama for air-gapped sites), FastAPI, PostgreSQL, Docker, VirtualBox, Flutter. He also worked with GitHub Actions (his eval pipeline runs in CI on every push) and Terraform, and briefly with Kubernetes and Elasticsearch, though none was the focus of his role. He used PostgreSQL a lot. A cloud version of Zara LM also ran on Azure. A teammate mainly built it, and Punji was involved in some of its architecture discussions and decisions.
+* **Tech Stack:** LangChain, LangGraph, LangSmith, Qdrant (vector database; he did plenty of work with Zara LM's embedding and reranking models and vector search), Ollama, AWS Bedrock (one of Zara LM's inference backends, alongside Ollama for air-gapped sites), FastAPI, PostgreSQL, Docker, VirtualBox, Flutter. He also worked with GitHub Actions (his eval pipeline runs in CI on every push) and Terraform, and briefly with Kubernetes and Elasticsearch, though none was the focus of his role. He used PostgreSQL a lot. A cloud version of Zara LM also ran on Azure. A teammate mainly built it, and Punji was involved in some of its architecture discussions and decisions.
 
 
 ### Software Engineering Fellow
