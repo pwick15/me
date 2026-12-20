@@ -6,7 +6,7 @@
 * **LinkedIn:** [linkedin.com/in/punjaya]
 * **GitHub:** [github.com/pwick15]
 * **Portfolio:** punjaya.com
-* **CV (PDF):** one tailored version per kind of role, picked from the CV link on punjaya.com. Robotics & embedded: https://www.punjaya.com/assets/documents/doc-resume.pdf. AI & software: https://www.punjaya.com/assets/documents/doc-resume-ai.pdf. AI safety: https://www.punjaya.com/assets/documents/doc-resume-safety.pdf
+* **CV (PDF):** a detailed 3 to 4 page CV, one tailored version per kind of role (a 1-page version exists for handing out in person), picked from the CV link on punjaya.com. Robotics & embedded: https://www.punjaya.com/assets/documents/doc-resume.pdf. AI & software: https://www.punjaya.com/assets/documents/doc-resume-ai.pdf. AI safety: https://www.punjaya.com/assets/documents/doc-resume-safety.pdf
 * **Location:** ACT, Australia
 
 
@@ -53,6 +53,14 @@ On punjaya.com, each project in the Work section is tagged by type, and visitors
 * Did system design: architected the move to ReAct agents, and led the RAG pipeline's migration from LangChain to a graph-based data flow in LangGraph.
 * Took the frontend from first wireframes to a polished interactive app (Figma, Flutter).
 * Refactored, unit tested and improved the UX to keep the platform stable and maintainable as it grew.
+* More detail on his own work, from his commits (May 2025 to Mar 2026):
+  * Retrieval: hybrid search in Qdrant (dense embeddings plus BM25 sparse vectors) with cross-encoder reranking (BGE, later mxbai embedding and reranking models), RAG Fusion query translation, and a conversation-aware query rewriter for follow-up questions. Chat sessions and conversation memory (FastAPI, SQLAlchemy on PostgreSQL).
+  * Traceable answers: page tracking for every chunk, sources ranked by relevance to both question and answer, the cited passage highlighted in the source PDF (PyMuPDF, built with two teammates), and an LLM check that drops sources that back no claim.
+  * LLM infrastructure: the LangGraph v2 migration with human-in-the-loop steps; a tiered multi-LLM setup that gives each task a model sized for it, across open-weight models on Ollama (gpt-oss, Gemma 3) and AWS Bedrock; a structured-output framework (Pydantic) used by every agent; intent classification; and one unified safety check in place of several guardrail calls.
+  * Evals: he built the eval pipeline from scratch, with LLM-as-judge metrics for correctness, groundedness, context recall and precision, helpfulness and guardrail adherence, plus evals for the routing agent and query rewriter, run against the same build configs as dev and prod.
+  * Analytics: an LLM data-analysis agent that writes and runs pandas code over spreadsheet data to generate quarterly performance reports (Word, with annexes and figures) on a local Gemma 3 27B model, later made a shared analytics agent.
+  * Deployment: GPU inference in Docker Compose, a health service and start/stop scripts for on-site releases.
+  * As product lead he set priorities, reviewed teammates' code, and oversaw their work on the Flutter web app, knowledge bases and document ingestion (Docling, OCR). A teammate built Zara LM's MCP server.
 * **Tech Stack:** LangChain, LangGraph, LangSmith, Qdrant (vector database; he did plenty of work with Zara LM's embedding and reranking models and vector search), Ollama, AWS Bedrock (one of Zara LM's inference backends, alongside Ollama for air-gapped sites), FastAPI, PostgreSQL, Docker, VirtualBox, Flutter. He also worked with GitHub Actions (his eval pipeline runs in CI on every push) and Terraform, and briefly with Kubernetes and Elasticsearch, though none was the focus of his role. He used PostgreSQL a lot. A cloud version of Zara LM also ran on Azure. A teammate mainly built it, and Punji was involved in some of its architecture discussions and decisions.
 
 
@@ -82,6 +90,10 @@ On punjaya.com, each project in the Work section is tagged by type, and visitors
 * Wrote STM32 firmware in C, running on an RTOS, to configure a 3.2kW MEAN WELL DBU-3200 battery charger in the drones' battery management system, over I2C (PMBus).
 * His one PCB was a basic LED board, designed in Altium.
 * Pitched and demoed the mission swapping to industry VIPs at October Sky 2024.
+* More detail from his daily work logs:
+  * Mission swapping (Sep to Oct 2024): missions run as Docker containers on the drone's Jetson, which only runs images signed with Notation and pulled from a Harbor registry. Punji wrote the mission containers (auto waypoint missions with pymavlink, guided control, RC joystick takeover, each on its own MAVProxy telemetry link), containerised the visual-inertial estimator, made the October Sky capability slide deck and prepared the AI Awards entry.
+  * AI change detection (Dec 2023 to May 2024, for a technology demonstration): benchmarked 9 open-source change detection models (PyTorch) and chose an unsupervised one; built the evaluation pipeline (Gazebo synthetic scenes, hand-labelled field data, precision, recall, F1, IoU) and the image pipeline (distortion correction, SIFT/ORB homography alignment, illumination normalisation, morphological filtering in OpenCV); integrated it into ROS on a Jetson Xavier with a C++ MAVROS trigger that holds altitude and heading at each capture point; fused camera and Velodyne LiDAR change maps; worked 14 field test days and a 2-day demonstration, and co-wrote the final report.
+  * GPS-denied navigation research (May to Aug 2024): reviewed SLAM, optical flow, visual-inertial odometry and learned obstacle avoidance; built an AirSim, ArduPilot and ROS simulation with ground truth; integrated VINS-Fusion with camera and IMU calibration; wrote an RMSE evaluation, with a best run of 2.5m RMSE (downward-facing stereo).
 * Supervised by Darcy Slevin, Geodrones' Software Lead.
 
 
