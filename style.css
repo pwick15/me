@@ -779,6 +779,96 @@ section {
   align-items: center;
 }
 
+/* Opens an entry's breakdown of who did what, beside its main link */
+.elinks .more-btn {
+  appearance: none;
+  display: inline-flex;
+  gap: 6px;
+  padding: 0 0 1px;
+  border: 0;
+  border-bottom: 2px solid var(--c);
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.more-btn::after {
+  content: "+";
+  color: var(--c);
+  font-weight: 600;
+}
+.more-btn[aria-expanded="true"]::after {
+  content: "−";
+}
+.more-btn:hover {
+  color: var(--c);
+}
+.role {
+  max-width: 46em;
+  margin-top: 26px;
+}
+.role > p {
+  max-width: 38em;
+  margin: 0 0 24px;
+  color: var(--fg2);
+  font-size: 16px;
+}
+.role-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 44px;
+  margin: 0 0 16px;
+}
+.role-stats div {
+  margin: 0;
+}
+.role-stats dt {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.role-stats dd {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+.role-cols {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 24px 36px;
+}
+.role-cols h5 {
+  margin: 0 0 8px;
+  font: 500 12px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.role-cols .role-main h5 {
+  color: var(--c);
+}
+.role-cols ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.role-cols li {
+  padding: 5px 0;
+  font-size: 15px;
+  color: var(--fg2);
+}
+.role-cols .role-main li {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--fg);
+}
+@media (max-width: 640px) {
+  .role-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Extra detail for entries with nothing to link out to */
 .deep {
   margin-top: 20px;

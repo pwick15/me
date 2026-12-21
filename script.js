@@ -523,3 +523,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+// ==========================================
+// 7. "WHAT I DID" BREAKDOWNS
+// ==========================================
+// A button, not <details>, so the toggle can sit in the link row beside the main link.
+document.querySelectorAll(".more-btn[aria-controls]").forEach((btn) => {
+  const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", open);
+    panel.hidden = !open;
+  });
+});
